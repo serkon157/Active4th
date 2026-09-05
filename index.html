@@ -1,456 +1,1063 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Active 4th — Дослідницька хімія / Research-Based Chemistry</title>
-  <!-- Google Fonts & FontAwesome Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <style>
-    :root {
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --secondary: #0d9488;
-      --dark: #0f172a;
-      --light: #f8fafc;
-      --gray: #64748b;
-      --light-gray: #e2e8f0;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--dark);
-      background-color: var(--light);
-      line-height: 1.6;
-    }
-
-    /* Navigation */
-    header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      border-bottom: 1px solid var(--light-gray);
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.5rem;
-    }
-
-    .logo {
-      font-weight: 700;
-      font-size: 1.4rem;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--dark);
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .lang-btn {
-      background: var(--light-gray);
-      border: none;
-      padding: 0.4rem 0.8rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--dark);
-      transition: all 0.3s;
-    }
-
-    .lang-btn:hover {
-      background: var(--primary);
-      color: var(--white);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 8rem 1.5rem 4rem;
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
-      text-align: center;
-    }
-
-    .hero-container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .hero h1 {
-      font-size: 2.5rem;
-      color: var(--dark);
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--gray);
-      margin-bottom: 2rem;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--white);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: var(--white);
-      color: var(--dark);
-      border: 1px solid var(--light-gray);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Target Groups Grid */
-    .section {
-      padding: 4rem 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      margin-bottom: 3rem;
-      color: var(--dark);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-    }
-
-    .card {
-      background: var(--white);
-      padding: 2rem;
-      border-radius: 12px;
-      border: 1px solid var(--light-gray);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    }
-
-    .card-icon {
-      font-size: 2.2rem;
-      color: var(--primary);
-      margin-bottom: 1rem;
-    }
-
-    .card h3 {
-      margin-bottom: 0.8rem;
-      font-size: 1.3rem;
-    }
-
-    .card ul {
-      list-style-type: none;
-      margin-top: 1rem;
-    }
-
-    .card ul li {
-      margin-bottom: 0.5rem;
-      padding-left: 1.2rem;
-      position: relative;
-    }
-
-    .card ul li::before {
-      content: "•";
-      color: var(--primary);
-      font-weight: bold;
-      position: absolute;
-      left: 0;
-    }
-
-    /* Media / Resources Section */
-    .resources-bg {
-      background: var(--white);
-      border-top: 1px solid var(--light-gray);
-      border-bottom: 1px solid var(--light-gray);
-    }
-
-    .link-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .link-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem;
-      background: var(--light);
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--dark);
-      border: 1px solid var(--light-gray);
-      transition: border-color 0.3s;
-    }
-
-    .link-item:hover {
-      border-color: var(--primary);
-    }
-
-    .link-item-title {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      font-weight: 600;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--dark);
-      color: var(--gray);
-      padding: 3rem 1.5rem;
-      text-align: center;
-    }
-
-    footer p {
-      margin-bottom: 0.5rem;
-    }
-
-    footer a {
-      color: var(--light-gray);
-      text-decoration: none;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 1.8rem; }
-      .nav-links { display: none; } /* Спрощено для мобільних */
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Navigation -->
-  <header>
-    <div class="nav-container">
-      <div class="logo">
-        <i class="fa-solid fa-flask-vial"></i> Active 4th
-      </div>
-      <ul class="nav-links">
-        <li><a href="#about" data-lang-uk="Про проєкт" data-lang-en="About">Про проєкт</a></li>
-        <li><a href="#audiences" data-lang-uk="Для кого" data-lang-en="Audiences">Для кого</a></li>
-        <li><a href="#resources" data-lang-uk="Ресурси" data-lang-en="Resources">Ресурси</a></li>
-        <li><a href="#contact" data-lang-uk="Контакти" data-lang-en="Contacts">Контакти</a></li>
-      </ul>
-      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero" id="about">
-    <div class="hero-container">
-      <h1 data-lang-uk="Дослідницько-орієнтоване навчання хімії: від школи до університетських партнерств" 
-          data-lang-en="Research-Based Chemistry Teaching: From Schools to University Alliances">
-        Дослідницько-орієнтоване навчання хімії: від школи до університетських партнерств
-      </h1>
-      <p data-lang-uk="Ми змінюємо підхід до вивчення хімії — від запам'ятовування підручників-довідників до відкриття фактів через реальні дослідження (Know-how to establish facts)." 
-         data-lang-en="Shifting chemistry education from memorizing static textbooks to discovering facts through authentic research methods (Know-how to establish facts).">
-        Ми змінюємо підхід до вивчення хімії — від запам'ятовування підручників-довідників до відкриття фактів через реальні дослідження.
-      </p>
-      <div class="cta-buttons">
-        <a href="https://t.me/+zEdDng828PkyYmY6" target="_blank" class="btn btn-primary">
-          <i class="fa-brands fa-telegram"></i> 
-          <span data-lang-uk="Приєднатися до спільноти" data-lang-en="Join Telegram Group">Приєднатися до спільноти</span>
-        </a>
-        <a href="https://www.youtube.com/playlist?list=PLYJP3shlheJPYEcQQXSetib3PESWWK0gT" target="_blank" class="btn btn-secondary">
-          <i class="fa-brands fa-youtube"></i> 
-          <span data-lang-uk="YouTube Відеокурси" data-lang-en="YouTube Channel">YouTube Відеокурси</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Target Groups -->
-  <section class="section" id="audiences">
-    <h2 class="section-title" data-lang-uk="Наші напрями та аудиторія" data-lang-en="Focus Areas & Audiences">Наші напрями та аудиторія</h2>
-    <div class="grid-3">
-      
-      <!-- School / Teachers -->
-      <div class="card">
-        <div class="card-icon"><i class="fa-solid fa-school"></i></div>
-        <h3 data-lang-uk="Школи, Вчителі та МАН" data-lang-en="Schools, Teachers & Junior Academy (MAN)">Школи, Вчителі та МАН</h3>
-        <p data-lang-uk="Залучення школярів середньої та старшої школи до науково-дослідницької діяльності." data-lang-en="Engaging middle and high school students in authentic scientific enquiry.">
-          Залучення школярів середньої та старшої школи до науково-дослідницької діяльності.
-        </p>
-        <ul>
-          <li data-lang-uk="Проєктне навчання (Project-Based Learning / Big Picture)" data-lang-en="Project-Based Learning framework">Проєктне навчання (Project-Based Learning)</li>
-          <li data-lang-uk="Методичні матеріали та он-лайн курси" data-lang-en="Interactive teaching guides and online courses">Методичні матеріали та он-лайн курси</li>
-          <li data-lang-uk="Консультації для керівників робіт МАН та НЕНЦ" data-lang-en="Mentorship for student research competitions">Консультації для керівників робіт МАН/НЕНЦ</li>
-        </ul>
-      </div>
-
-      <!-- Higher Ed / Students -->
-      <div class="card">
-        <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-        <h3 data-lang-uk="Політехнічна хімія (Бакалаврат)" data-lang-en="Polytechnic Chemistry (Undergraduate)">Політехнічна хімія (Бакалаврат)</h3>
-        <p data-lang-uk="Курси та підручники нового типу, що поєднують базові хімічні факти з технологіями." data-lang-en="New generation textbooks linking fundamental chemistry with modern industrial technologies.">
-          Курси та підручники нового типу, що поєднують базові хімічні факти з технологіями.
-        </p>
-        <ul>
-          <li data-lang-uk="Історія встановлення фізико-хімічних фактів" data-lang-en="Methodology behind chemical facts discovery">Історія встановлення хімічних фактів</li>
-          <li data-lang-uk="Сучасні інструментальні методи аналізу" data-lang-en="Modern analytical tools & instrumentation">Сучасні інструментальні методи аналізу</li>
-          <li data-lang-uk="Ранній старт наукової роботи студентів" data-lang-en="Early undergraduate research involvement">Ранній старт наукової роботи студентів</li>
-        </ul>
-      </div>
-
-      <!-- International Partners -->
-      <div class="card">
-        <div class="card-icon"><i class="fa-solid fa-earth-europe"></i></div>
-        <h3 data-lang-uk="Міжнародні проєкти (Erasmus+)" data-lang-en="International Alliances (Erasmus+)">Міжнародні проєкти (Erasmus+)</h3>
-        <p data-lang-uk="Спільні освітні та наукові програми з європейськими університетами." data-lang-en="Developing joint master/bachelor programs with European partner universities.">
-          Спільні освітні та наукові програми з європейськими університетами.
-        </p>
-        <ul>
-          <li data-lang-uk="Erasmus+ EMDM та EMJM гранти" data-lang-en="Erasmus+ EMDM and EMJM initiatives">Erasmus+ EMDM та EMJM гранти</li>
-          <li data-lang-uk="Модулі: Digital Twins, EcoSolver, Water Treatment" data-lang-en="Modules: Digital Twins, EcoSolver, Water Treatment">Модулі: Digital Twins, EcoSolver, Water Treatment</li>
-          <li data-lang-uk="Програми подвійних дипломів" data-lang-en="Double degree pathways with European partners">Програми подвійних дипломів</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Resources & Publications -->
-  <div class="resources-bg">
-    <section class="section" id="resources">
-      <h2 class="section-title" data-lang-uk="Матеріали та Публікації" data-lang-en="Materials & Publications">Матеріали та Публікації</h2>
-      <div class="link-list">
-        
-        <a href="https://serkon157.github.io/PolytechnicChemistry/" target="_blank" class="link-item">
-          <div class="link-item-title">
-            <i class="fa-solid fa-globe text-primary"></i>
-            <span>Polytechnic Chemistry Website</span>
-          </div>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-        <a href="http://perspectives.pp.ua/index.php/vno/article/view/12065" target="_blank" class="link-item">
-          <div class="link-item-title">
-            <i class="fa-solid fa-file-pdf"></i>
-            <span data-lang-uk="Стаття: Polytechnic Chemistry as a Model for RBT" data-lang-en="Paper: Polytechnic Chemistry as a Model for RBT">Стаття: Polytechnic Chemistry as a Model for RBT</span>
-          </div>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-        <a href="https://ela.kpi.ua/server/api/core/bitstreams/ec99bf95-e510-4f56-8b50-6dc53af8e1fb/content" target="_blank" class="link-item">
-          <div class="link-item-title">
-            <i class="fa-solid fa-book-open"></i>
-            <span>Total Science — Fantasy or Feasible Reality?</span>
-          </div>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-      </div>
-    </section>
-  </div>
-
-  <!-- Footer / Contact -->
-  <footer id="contact">
-    <p><strong>Active 4th / Research-Based Teaching Strategy</strong></p>
-    <p data-lang-uk="Автор проєктів: доц. ХТФ КПІ ім. Ігоря Сікорського — Концевой С.А." 
-       data-lang-en="Project Lead: Assoc. Prof. Serhiy Kontsevoy (Chemical Engineering Faculty, Igor Sikorsky KPI)">
-      Автор проєктів: доц. ХТФ КПІ ім. Ігоря Сікорського — Концевой С.А.
-    </p>
-    <p><i class="fa-paper-plane"></i> Telegram: <a href="https://t.me/serkon157" target="_blank">@serkon157</a></p>
-    <p style="margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.7;">&copy; 2026 Active 4th Strategy. Hosted on GitHub Pages.</p>
-  </footer>
-
-  <!-- Translation Script -->
-  <script>
-    let currentLang = 'uk';
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'uk' ? 'en' : 'uk';
-      document.getElementById('langToggle').innerText = currentLang === 'uk' ? 'EN' : 'UA';
-      
-      const elements = document.querySelectorAll('[data-lang-uk]');
-      elements.forEach(el => {
-        if (currentLang === 'en') {
-          el.innerText = el.getAttribute('data-lang-en');
-        } else {
-          el.innerText = el.getAttribute('data-lang-uk');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active4th — Дослідницьке викладання хімії (RBT / RBL) | ХТФ КПІ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        chem: {
+                            emerald: '#059669',
+                            teal: '#0d9488',
+                            indigo: '#4f46e5',
+                            amber: '#d97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
         }
-      });
+    </script>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 50%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .badge-glow {
+            box-shadow: 0 0 15px rgba(2, 132, 199, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
-      // Збереження вибору мови у localstorage
-      localStorage.setItem('preferredLang', currentLang);
-    }
+    <header class="sticky top-0 z-50 glass-card transition-all duration-200 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 via-teal-500 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md group-hover:scale-105 transition-transform">
+                        4th
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Active<span class="text-sky-600 dark:text-sky-400">4th</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">ХТФ КПІ ім. Ігоря Сікорського</span>
+                    </div>
+                </a>
 
-    // Відновлення обраної мови при завантаженні
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedLang = localStorage.getItem('preferredLang');
-      if (savedLang === 'en') {
-        toggleLanguage();
-      }
-    });
-  </script>
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-4 text-sm font-medium">
+                    <a href="#about" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav-about">Про проєкт</a>
+                    <a href="#rbt" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav-rbt">RBT / RBL</a>
+                    <a href="#projects" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav-projects">Проєкти</a>
+                    <a href="#journal" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav-journal">Журнал ROLing</a>
+                    <a href="#erasmus" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav-erasmus">Erasmus+</a>
+                    <a href="#man" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav-man">МАН & Вчителі</a>
+                    <a href="#media" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav-media">Медіа & AI</a>
+                </nav>
+
+                <!-- Actions Right -->
+                <div class="flex items-center space-x-2">
+                    <!-- Zoom Schnell-Button -->
+                    <button onclick="openZoomModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
+                        <i class="fa-solid me-1 fa-video"></i>
+                        <span>Zoom</span>
+                    </button>
+
+                    <!-- Language Switcher -->
+                    <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition flex items-center gap-1.5" title="Переключити мову / Switch language">
+                        <i class="fa-solid fa-globe text-sky-600"></i>
+                        <span id="targetLangLabel">EN</span>
+                    </button>
+
+                    <!-- Telegram CTA -->
+                    <a href="https://t.me/+zEdDng828PkyYmY6" target="_blank" class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold shadow-sm transition">
+                        <i class="fa-brands fa-telegram text-base"></i>
+                        <span data-i18n="join-telegram">Група Telegram</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2 bg-white dark:bg-slate-900">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav-about">Про проєкт</a>
+            <a href="#rbt" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav-rbt">RBT / RBL</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav-projects">Проєкти</a>
+            <a href="#journal" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav-journal">Журнал ROLing</a>
+            <a href="#erasmus" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav-erasmus">Erasmus+</a>
+            <a href="#man" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav-man">МАН & Вчителі</a>
+            <a href="#media" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav-media">Медіа & AI</a>
+            <div class="pt-2 flex gap-2">
+                <button onclick="openZoomModal()" class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-video"></i> Zoom Конференція
+                </button>
+                <a href="https://t.me/+zEdDng828PkyYmY6" target="_blank" class="w-full py-2 bg-sky-500 text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-telegram"></i> Telegram
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section id="about" class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-sky-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Text -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100 dark:bg-sky-950/80 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-semibold badge-glow">
+                            <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+                            <span data-i18n="hero-tag">Стратегія активізації хімічної освіти ХТФ КПІ</span>
+                        </div>
+                        
+                        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white leading-tight">
+                            <span data-i18n="hero-title-1">Дослідницький тип викладання:</span> <br>
+                            <span class="gradient-text" data-i18n="hero-title-2">від шкільного експерименту до магістратури ЄС</span>
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed" data-i18n="hero-desc">
+                            Переходимо від заучування «підручників-довідників» до розкриття способів отримання наукових фактів (<strong class="text-slate-900 dark:text-white">Research-Based Teaching / RBT</strong>) та власних досліджень учнів і студентів (<strong class="text-slate-900 dark:text-white">Research-Based Learning / RBL</strong>).
+                        </p>
+
+                        <!-- Key Action Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="https://t.me/+zEdDng828PkyYmY6" target="_blank" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 transition flex items-center gap-2">
+                                <i class="fa-brands fa-telegram text-lg"></i>
+                                <span data-i18n="hero-btn-tg">Приєднатися до спільноти</span>
+                            </a>
+                            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2">
+                                <i class="fa-solid fa-flask text-sky-600"></i>
+                                <span data-i18n="hero-btn-projects">Переглянути проєкти</span>
+                            </a>
+                            <button onclick="openZoomModal()" class="px-4 py-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 text-xs font-semibold transition flex items-center gap-2">
+                                <i class="fa-solid fa-video"></i>
+                                <span data-i18n="hero-btn-zoom">Zoom сесії</span>
+                            </button>
+                        </div>
+
+                        <!-- Stats / Highlights -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <div class="text-2xl font-black text-slate-900 dark:text-white">RBT & RBL</div>
+                                <div class="text-xs text-slate-500" data-i18n="stat-1">Нова освітня парадигма</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-black text-sky-600 dark:text-sky-400">Erasmus+</div>
+                                <div class="text-xs text-slate-500" data-i18n="stat-2">KA2 / EMDM / EMJM</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-black text-teal-600 dark:text-teal-400">МАН / НЕНЦ</div>
+                                <div class="text-xs text-slate-500" data-i18n="stat-3">Залучення вчителів та школярів</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Card / Author Box -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-sky-500/10 rounded-full blur-2xl"></div>
+                            
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white text-2xl font-bold shadow-md">
+                                    <i class="fa-solid fa-user-gear"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="author-name">Сергій Концевой</h3>
+                                    <p class="text-xs text-sky-600 dark:text-sky-400 font-medium" data-i18n="author-title">Доцент ХТФ КПІ ім. Ігоря Сікорського</p>
+                                    <p class="text-xs text-slate-500">Telegram: <a href="https://t.me/serkon157" target="_blank" class="text-sky-600 hover:underline">@serkon157</a></p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+                                <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 flex items-start gap-3">
+                                    <i class="fa-solid fa-bullseye text-sky-600 text-sm mt-0.5"></i>
+                                    <div>
+                                        <strong class="block text-slate-900 dark:text-white" data-i18n="author-goal-title">Головна мета:</strong>
+                                        <span data-i18n="author-goal-text">Створення підручників і монографій нового типу, журналів, онлайн-ресурсів та міжнародних проєктів із залученням вчителів хімії.</span>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 flex items-start gap-3">
+                                    <i class="fa-solid fa-graduation-cap text-teal-600 text-sm mt-0.5"></i>
+                                    <div>
+                                        <strong class="block text-slate-900 dark:text-white" data-i18n="author-degree-title">Академічний до доробок:</strong>
+                                        <span data-i18n="author-degree-text">Автор стратегії Active4th, концепції Політехнічної Хімії та засновник проєкту ROLing Chemistry.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Links to dissertation / presentation -->
+                            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs">
+                                <a href="https://drive.google.com/file/d/1OvF4OEDXrDBDe8HixoZM186Z5bcIhSri/view?usp=sharing" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 hover:bg-sky-100 font-medium transition flex items-center gap-1">
+                                    <i class="fa-solid fa-file-pdf"></i> <span data-i18n="pres-2018">Презентація 2018</span>
+                                </a>
+                                <a href="https://drive.google.com/file/d/1ZzEVn7iWZarZOUp6LW--bVppLpiR1Wri/view?usp=sharing" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 hover:bg-teal-100 font-medium transition flex items-center gap-1">
+                                    <i class="fa-solid fa-book-bookmark"></i> <span data-i18n="auto-ref">Автореферат дисертації</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="rbt" class="py-16 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-3" data-i18n="rbt-title">
+                        Трансформація методології: Дослідницький підхід (RBT / RBL)
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="rbt-subtitle">
+                        Чому застарілі класичні підручники хімії більше не готують студентів до реальної наукової діяльності і як ми це змінюємо.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem Card -->
+                    <div class="p-6 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-bold text-lg shadow">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-rose-900 dark:text-rose-200" data-i18n="prob-title">Проблема традиційних підручників</h3>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-rose-500 mt-1"></i>
+                                <span data-i18n="prob-1">Підручники функціонують як «довідники фактів» без опису методології їхнього отримання.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-rose-500 mt-1"></i>
+                                <span data-i18n="prob-2">Відсутність експериментальних схем установок, первинних даних та алгоритмів інтерпретації.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-rose-500 mt-1"></i>
+                                <span data-i18n="prob-3">Студенти бакалаврату не залучені до реальної наукової роботи, що створює брак кваліфікації в магістратурі.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Solution Card -->
+                    <div class="p-6 rounded-2xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-900/50 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-lg shadow">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-teal-900 dark:text-teal-200" data-i18n="sol-title">Рішення Active4th (Know How to Establish Facts)</h3>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                                <span data-i18n="sol-1"><strong>Research-Based Teaching (RBT):</strong> викладання хімії через історію та логіку відкриття фізико-хімічних фактів.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                                <span data-i18n="sol-2"><strong>Research-Based Learning (RBL):</strong> залучення студентів та школярів МАН до проведення власних експериментів за актуальними темами.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                                <span data-i18n="sol-3">Використання генеративного ШІ (NotebookLM, DeepDive, аудіо-подкасти) для прискореного занурення в науку.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-16 bg-slate-50 dark:bg-slate-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1" data-i18n="projects-tag font-semibold">Екосистема ініціатив</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white" data-i18n="projects-heading">
+                            Конкретні проєкти та навчальні журнали
+                        </h2>
+                    </div>
+
+                    <!-- Search & Filter Controls -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                            <input type="text" id="projectSearchInput" onkeyup="filterProjects()" placeholder="Пошук проєктів..." class="pl-8 pr-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-sky-500 outline-none w-44 sm:w-60">
+                        </div>
+                        
+                        <div class="flex bg-slate-200 dark:bg-slate-800 p-1 rounded-lg text-xs font-semibold">
+                            <button onclick="setProjectFilter('all')" class="filter-btn px-3 py-1 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm" data-filter="all">Всі</button>
+                            <button onclick="setProjectFilter('web')" class="filter-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900" data-filter="web">Веб-ресурси</button>
+                            <button onclick="setProjectFilter('erasmus')" class="filter-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900" data-filter="erasmus">Erasmus+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
+                    
+                    <!-- Card 1: Polytechnic Chemistry -->
+                    <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800" data-category="web">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[11px] font-bold">Веб-платформа</span>
+                                <i class="fa-solid fa-vial text-sky-500 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Polytechnic Chemistry</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="p1-desc">
+                                Модель переходу до дослідницького навчання. Інтерактивний підручник-ресурс, що поєднує хімічну технологію, загальну хімію та історію відкриттів.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <a href="https://serkon157.github.io/PolytechnicChemistry/" target="_blank" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1">
+                                <span>Відкрити сайт</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                            <span class="text-[10px] text-slate-400">GitHub Pages</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Virtual Productions -->
+                    <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800" data-category="web">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">Симуляції</span>
+                                <i class="fa-solid fa-industry text-indigo-500 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Virtual Productions</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="p2-desc">
+                                Віртуальні хімічні виробництва та моделювання технологічних процесів для дистанційного навчання та підготовки інженерів.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <a href="https://serkon157.github.io/VirtualProductions/" target="_blank" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                                <span>Перейти до симулятора</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                            <span class="text-[10px] text-slate-400">GitHub Pages</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Digital Twins -->
+                    <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800" data-category="erasmus">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-[11px] font-bold">Erasmus+ KA2 / ФІОТ</span>
+                                <i class="fa-solid fa-cubes text-teal-500 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Digital Twins (Цифрові Двійники)</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="p3-desc">
+                                Моделювання реального хіміко-технологічного середовища спільно з Факультетом інформатики та обчислювальної техніки (ФІОТ).
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <a href="https://docs.google.com/document/d/1puXanUFYY9x4AC8sBZXBZa6tmBZ_kdvr5KL3YGNWDQM/edit?usp=sharing" target="_blank" class="text-xs font-bold text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1">
+                                <span>Документація проєкту</span> <i class="fa-solid fa-file-lines text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: EcoSolver -->
+                    <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800" data-category="erasmus">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">Екологічна інженерія</span>
+                                <i class="fa-solid fa-leaf text-emerald-500 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">EcoSolver</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="p4-desc">
+                                Міждисциплінарний проєкт ХТФ разом із ТЕФ (Теплоенергетичним) та ФБТ (Факультетом біотехнології) для вирішення екологічних задач.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <a href="https://docs.google.com/document/d/1Njzzorp04lFLf-Xq5SDU5AcUw_gdqalCTCCLKSbMLKg/edit?usp=sharing" target="_blank" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                                <span>Концепція EcoSolver</span> <i class="fa-solid fa-file-lines text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Water Treatment in the Middle (WTiM) -->
+                    <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800" data-category="erasmus">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[11px] font-bold">Водоочищення</span>
+                                <i class="fa-solid fa-droplet text-blue-500 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Water Treatment in the Middle (WTiM)</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="p5-desc">
+                                Проєкт залучення всіх кафедр ХТФ щодо розробки новітніх сорбційних матеріалів та технологій очищення води.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <a href="https://docs.google.com/document/d/1LgTYwx1i73ARii1A1U_EiPxcMAZ1j335kcBsKUdqYeU/edit?usp=sharing" target="_blank" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+                                <span>Матеріали WTiM</span> <i class="fa-solid fa-file-lines text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Perspektyvna Istoriya -->
+                    <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800" data-category="web">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[11px] font-bold">Нове бачення</span>
+                                <i class="fa-solid fa-clock-rotate-left text-amber-500 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Перспективна історія хімії та технологій</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="p6-desc">
+                                Концепт журналу нового типу для МАНу, закордонних партнерів та вчителів про історичні передумови відкриттів.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <a href="https://docs.google.com/document/d/1yhQMCfgxCIjkjQ6_xI4LMFyj8PEFASGV8sWR2sski4c/edit?usp=sharing" target="_blank" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1">
+                                <span>Прочитати концепцію</span> <i class="fa-solid fa-file-lines text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="journal" class="py-16 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>Педагогічний журнал нового покоління</span>
+                        </div>
+
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                            Журнал <span class="text-indigo-600 dark:text-indigo-400">ROLing Chemistry</span>
+                        </h2>
+                        
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="journal-main-desc">
+                            <strong>Research-Oriented Learning Chemistry</strong> — видання, де науковці з провідних журналів (Chemical Science, Open Access) подають адаптований аналіз власних статей для студентів та магістрантів.
+                        </p>
+
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">1</div>
+                                <div>
+                                    <strong class="text-slate-900 dark:text-white block mb-0.5" data-i18n="j-step1-t">Дидактична адаптація результатів:</strong>
+                                    <span class="text-slate-600 dark:text-slate-400" data-i18n="j-step1-d">Автори описують необхідні знання, навички та схеми експериментів для свідомої участі у їхньому дослідженні.</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">2</div>
+                                <div>
+                                    <strong class="text-slate-900 dark:text-white block mb-0.5" data-i18n="j-step2-t">Місток школяр-науковець:</strong>
+                                    <span class="text-slate-600 dark:text-slate-400" data-i18n="j-step2-d">Матеріали адаптуються для початківців (школярів МАН) як частина вступного курсу хімії нового типу.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="openJournalModal()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span data-i18n="btn-submit-article">Вимоги до авторів та подання</span>
+                            </button>
+                            <a href="https://docs.google.com/document/d/1EoKOfC-_ZvBW6N9o9lbAbdr8v3uYVpjW1VL2_AyXxMY/edit?usp=sharing" target="_blank" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-doc"></i>
+                                <span data-i18n="btn-journal-doc">Концепція журналу (Doc)</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Journal Cover Box -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-sm rounded-2xl bg-gradient-to-br from-indigo-900 via-slate-900 to-sky-950 p-8 text-white shadow-2xl relative border border-indigo-500/30">
+                            <div class="text-xs uppercase tracking-widest text-indigo-400 font-bold mb-2">ХТФ КПІ & МАН</div>
+                            <h3 class="text-2xl font-black mb-1">ROLing Chemistry</h3>
+                            <p class="text-xs text-slate-300 italic mb-6">Research-Oriented Learning Chemistry</p>
+
+                            <div class="my-8 py-6 border-y border-indigo-800/80 space-y-3">
+                                <div class="flex items-center gap-3 text-xs">
+                                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                    <span>ISSN Open Access реєстрація</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs">
+                                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                    <span>Орієнтир на Scopus / Web of Science</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs">
+                                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                    <span>Подвійне сліпе рецензування</span>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-mono">
+                                    Target: WoS Educational Index
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="erasmus" class="py-16 bg-slate-50 dark:bg-slate-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Erasmus+ KA2 Strategy</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1" data-i18n="erasmus-title">
+                        Спільні Магістерські Програми (EMDM / EMJM)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2" data-i18n="erasmus-sub">
+                        Розробка освітніх програм з подвійними дипломами європейських університетів (Польські Політехніки, Лейденський університет / LERU).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg font-bold">
+                            <i class="fa-solid fa-[#]">1</i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Digital Twins in Chemistry</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="e1-text">
+                            Цифрові двійники хімічних реакторів і систем. Спільний проєкт із ФІОТ для підготовки бакалаврів та магістрів.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-lg font-bold">
+                            <i class="fa-solid fa-[#]">2</i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">EcoSolver Platform</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="e2-text">
+                            Комплексні рішення екологічних проблем промисловості разом з ІХФ, ТЕФ та ФБТ.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg font-bold">
+                            <i class="fa-solid fa-[#]">3</i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Water Treatment in Middle</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="e3-text">
+                            Нові сорбційні матеріали, водоочищення та технології їхнього виробництва за участі всіх кафедр ХТФ.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="man" class="py-16 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-sky-900 via-indigo-900 to-slate-900 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl">
+                    <div class="relative z-10 max-w-3xl space-y-6">
+                        <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold uppercase tracking-wider">МАН & НЕНЦ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold" data-i18n="man-heading">
+                            Запрошуємо вчителів хімії та керівників МАН
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="man-desc">
+                            Група Active4th об’єднує викладачів, які працюють з абітурієнтами дистанційно в рамках Малої академії наук та міжнародних освітніх проєктів.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="https://t.me/+zEdDng828PkyYmY6" target="_blank" class="px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                                <i class="fa-brands fa-telegram text-lg"></i>
+                                <span data-i18n="man-join-btn">Вступити у Viber/Telegram спільноту</span>
+                            </a>
+                            <a href="https://docs.google.com/document/d/18fk_tw0XlU0SwGIgTnjcNGLLw2Ydy8KpGwhIadUkSRI/edit?usp=sharing" target="_blank" class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-lines"></i>
+                                <span data-i18n="man-doc-btn">Документ групи</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="media" class="py-16 bg-slate-50 dark:bg-slate-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">ШІ & Мультимедіа</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1" data-i18n="media-heading">
+                        Аудіо-подкасти DeepDive та Відеоматеріали
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2" data-i18n="media-sub">
+                        Ознайомлюйтеся з матеріалами RBT англійською та українською мовами з використанням штучного інтелекту (NotebookLM, Samply).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Media Card 1 -->
+                    <div class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg">
+                                <i class="fa-brands fa-youtube"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Active4th Video Playlist</h4>
+                                <p class="text-[11px] text-slate-500">YouTube з англійським дубляжем</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="m1-desc">
+                            Плейлист із відеопрезентаціями методів викладання та дослідницьких проєктів.
+                        </p>
+                        <a href="https://www.youtube.com/playlist?list=PLYJP3shlheJPYEcQQXSetib3PESWWK0gT" target="_blank" class="block w-full text-center py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-red-50 hover:text-red-600 transition">
+                            Відкрити плейлист
+                        </a>
+                    </div>
+
+                    <!-- Media Card 2 -->
+                    <div class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white">DeepDive Dialogue (30 хв)</h4>
+                                <p class="text-[11px] text-slate-500">NotebookLM AI Podcast</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="m2-desc">
+                            Глибокий діалог про дослідницьке викладання хімії, створений ШІ за авторефератом.
+                        </p>
+                        <a href="https://youtu.be/jEfg98oTDFI?si=hrSiAWiSBsHw1LQz" target="_blank" class="block w-full text-center py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-teal-50 hover:text-teal-600 transition">
+                            Слухати DeepDive
+                        </a>
+                    </div>
+
+                    <!-- Media Card 3 -->
+                    <div class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Total Science Audio (Samply)</h4>
+                                <p class="text-[11px] text-slate-500">Аудіоверсії кількома мовами</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="m3-desc">
+                            «Total Science — fantasy or feasible reality?» у форматі високоякісного аудіо подкасту.
+                        </p>
+                        <a href="https://samply.app/p/ONeWmlExyMaweRkXSCAT" target="_blank" class="block w-full text-center py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-purple-50 hover:text-purple-600 transition">
+                            Слухати на Samply
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-white font-extrabold text-lg">
+                        <div class="w-7 h-7 rounded-lg bg-sky-600 flex items-center justify-center text-xs">4th</div>
+                        Active4th
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footer-about">
+                        Стратегія активізації міжнародних зв’язків та дослідницького викладання хімії ХТФ КПІ ім. Ігоря Сікорського.
+                    </p>
+                </div>
+
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-wider mb-3" data-i18n="f-nav">Навігація</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#about" class="hover:text-white transition">Про нас</a></li>
+                        <li><a href="#projects" class="hover:text-white transition">Проєкти</a></li>
+                        <li><a href="#journal" class="hover:text-white transition">Журнал ROLing Chemistry</a></li>
+                        <li><a href="#erasmus" class="hover:text-white transition">Erasmus+ KA2</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-wider mb-3" data-i18n="f-ext">Ресурси</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="https://serkon157.github.io/PolytechnicChemistry/" target="_blank" class="hover:text-white transition">Polytechnic Chemistry</a></li>
+                        <li><a href="https://serkon157.github.io/VirtualProductions/" target="_blank" class="hover:text-white transition">Virtual Productions</a></li>
+                        <li><a href="https://t.me/+zEdDng828PkyYmY6" target="_blank" class="hover:text-white transition">Telegram Спільнота</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-wider mb-3" data-i18n="f-contacts">Контакти</h5>
+                    <p class="text-xs mb-1">Сергій Концевой (@serkon157)</p>
+                    <p class="text-xs mb-1">ХТФ КПІ ім. Ігоря Сікорського</p>
+                    <p class="text-xs text-sky-400">м. Київ, Україна</p>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>© 2023–2026 Active4th / ХТФ КПІ ім. Ігоря Сікорського. Всі права захищено.</p>
+                <p class="mt-2 sm:mt-0">Design for Research-Based Teaching</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- Zoom Credentials Modal -->
+    <div id="zoomModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xl relative">
+            <button onclick="closeZoomModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-md">
+                    <i class="fa-solid fa-video"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">Zoom Конференція Active4th</h3>
+                    <p class="text-xs text-slate-500">Онлайн-зустрічі RBT & RBL</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-xl text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-500">ID Конференції:</span>
+                    <div class="flex items-center gap-2">
+                        <strong class="font-mono text-sm">870 6019 6550</strong>
+                        <button onclick="copyToClipboard('87060196550')" class="text-sky-600 hover:underline"><i class="fa-solid fa-copy"></i></button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-500">Код доступу:</span>
+                    <div class="flex items-center gap-2">
+                        <strong class="font-mono text-sm">RBT&L</strong>
+                        <button onclick="copyToClipboard('RBT&L')" class="text-sky-600 hover:underline"><i class="fa-solid fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <a href="https://us05web.zoom.us/j/87060196550?pwd=8Td06Jx2wV4ZD5LATzieBJQ8U2hvOM.1" target="_blank" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold text-center transition">
+                    Приєднатися через Zoom
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Journal Article Submission Modal -->
+    <div id="journalModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-xl w-full p-6 space-y-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeJournalModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-md">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">ROLing Chemistry — Подання публікацій</h3>
+                    <p class="text-xs text-indigo-500">Research-Oriented Learning Chemistry</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">Вимоги до дидактичної статті:</h4>
+                <ol class="list-decimal pl-4 space-y-2">
+                    <li>Основний текст будується на базі опублікованої авторської статті у Scopus/WoS журналах.</li>
+                    <li>Обов'язковий розділ: <strong>«Методологія та фізико-хімічні установки»</strong> з описом розрахунків та експерименту.</li>
+                    <li>Розділ адаптації: завдання та ключові знання для магістрантів або школярів МАН.</li>
+                    <li>Мови публікації: українська, англійська.</li>
+                </ol>
+                <div class="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-amber-800 dark:text-amber-200 text-[11px]">
+                    <i class="fa-solid fa-circle-info me-1"></i> Матеріали надсилаються редакційній колегії ХТФ КПІ через оргкомітет проєкту Active4th.
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <a href="https://t.me/serkon157" target="_blank" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 transition">
+                    Надіслати заявку (@serkon157)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-xs shadow-2xl flex items-center gap-2 border border-slate-700">
+        <i class="fa-solid fa-check-circle text-emerald-400"></i>
+        <span id="toastMessage">Скопійовано!</span>
+    </div>
+
+    <script>
+        const i18n = {
+            ua: {
+                'nav-about': 'Про проєкт',
+                'nav-rbt': 'RBT / RBL',
+                'nav-projects': 'Проєкти',
+                'nav-journal': 'Журнал ROLing',
+                'nav-erasmus': 'Erasmus+',
+                'nav-man': 'МАН & Вчителі',
+                'nav-media': 'Медіа & AI',
+                'join-telegram': 'Група Telegram',
+                'hero-tag': 'Стратегія активізації хімічної освіти ХТФ КПІ',
+                'hero-title-1': 'Дослідницький тип викладання:',
+                'hero-title-2': 'від шкільного експерименту до магістратури ЄС',
+                'hero-desc': 'Переходимо від заучування «підручників-довідників» до розкриття способів отримання наукових фактів (<strong class="text-slate-900 dark:text-white">Research-Based Teaching / RBT</strong>) та власних досліджень учнів і студентів (<strong class="text-slate-900 dark:text-white">Research-Based Learning / RBL</strong>).',
+                'hero-btn-tg': 'Приєднатися до спільноти',
+                'hero-btn-projects': 'Переглянути проєкти',
+                'hero-btn-zoom': 'Zoom сесії',
+                'stat-1': 'Нова освітня парадигма',
+                'stat-2': 'KA2 / EMDM / EMJM',
+                'stat-3': 'Залучення вчителів та школярів',
+                'author-name': 'Сергій Концевой',
+                'author-title': 'Доцент ХТФ КПІ ім. Ігоря Сікорського',
+                'author-goal-title': 'Головна мета:',
+                'author-goal-text': 'Створення підручників і монографій нового типу, журналів, онлайн-ресурсів та міжнародних проєктів із залученням вчителів хімії.',
+                'author-degree-title': 'Академічний до доробок:',
+                'author-degree-text': 'Автор стратегії Active4th, концепції Політехнічної Хімії та засновник проєкту ROLing Chemistry.',
+                'pres-2018': 'Презентація 2018',
+                'auto-ref': 'Автореферат дисертації',
+                'rbt-title': 'Трансформація методології: Дослідницький підхід (RBT / RBL)',
+                'rbt-subtitle': 'Чому застарілі класичні підручники хімії більше не готують студентів до реальної наукової діяльності і як ми це змінюємо.',
+                'prob-title': 'Проблема традиційних підручників',
+                'prob-1': 'Підручники функціонують як «довідники фактів» без опису методології їхнього отримання.',
+                'prob-2': 'Відсутність експериментальних схем установок, первинних даних та алгоритмів інтерпретації.',
+                'prob-3': 'Студенти бакалаврату не залучені до реальної наукової роботи, що створює брак кваліфікації в магістратурі.',
+                'sol-title': 'Рішення Active4th (Know How to Establish Facts)',
+                'sol-1': '<strong>Research-Based Teaching (RBT):</strong> викладання хімії через історію та логіку відкриття фізико-хімічних фактів.',
+                'sol-2': '<strong>Research-Based Learning (RBL):</strong> залучення студентів та школярів МАН до проведення власних експериментів за актуальними темами.',
+                'sol-3': 'Використання генеративного ШІ (NotebookLM, DeepDive, аудіо-подкасти) для прискореного занурення в науку.',
+                'projects-tag': 'Екосистема ініціатив',
+                'projects-heading': 'Конкретні проєкти та навчальні журнали',
+                'p1-desc': 'Модель переходу до дослідницького навчання. Інтерактивний підручник-ресурс, що поєднує хімічну технологію, загальну хімію та історію відкриттів.',
+                'p2-desc': 'Віртуальні хімічні виробництва та моделювання технологічних процесів для дистанційного навчання та підготовки інженерів.',
+                'p3-desc': 'Моделювання реального хіміко-технологічного середовища спільно з Факультетом інформатики та обчислювальної техніки (ФІОТ).',
+                'p4-desc': 'Міждисциплінарний проєкт ХТФ разом із ТЕФ (Теплоенергетичним) та ФБТ (Факультетом біотехнології) для вирішення екологічних задач.',
+                'p5-desc': 'Проєкт залучення всіх кафедр ХТФ щодо розробки новітніх сорбційних матеріалів та технологій очищення води.',
+                'p6-desc': 'Концепт журналу нового типу для МАНу, закордонних партнерів та вчителів про історичні передумови відкриттів.',
+                'journal-main-desc': '<strong>Research-Oriented Learning Chemistry</strong> — видання, де науковці з провідних журналів (Chemical Science, Open Access) подають адаптований аналіз власних статей для студентів та магістрантів.',
+                'j-step1-t': 'Дидактична адаптація результатів:',
+                'j-step1-d': 'Автори описують необхідні знання, навички та схеми експериментів для свідомої участі у їхньому дослідженні.',
+                'j-step2-t': 'Місток школяр-науковець:',
+                'j-step2-d': 'Матеріали адаптуються для початківців (школярів МАН) як частина вступного курсу хімії нового типу.',
+                'btn-submit-article': 'Вимоги до авторів та подання',
+                'btn-journal-doc': 'Концепція журналу (Doc)',
+                'erasmus-title': 'Спільні Магістерські Програми (EMDM / EMJM)',
+                'erasmus-sub': 'Розробка освітніх програм з подвійними дипломами європейських університетів (Польські Політехніки, Лейденський університет / LERU).',
+                'e1-text': 'Цифрові двійники хімічних реакторів і систем. Спільний проєкт із ФІОТ для підготовки бакалаврів та магістрів.',
+                'e2-text': 'Комплексні рішення екологічних проблем промисловості разом з ІХФ, ТЕФ та ФБТ.',
+                'e3-text': 'Нові сорбційні матеріали, водоочищення та технології їхнього виробництва за участі всіх кафедр ХТФ.',
+                'man-heading': 'Запрошуємо вчителів хімії та керівників МАН',
+                'man-desc': 'Група Active4th об’єднує викладачів, які працюють з абітурієнтами дистанційно в рамках Малої академії наук та міжнародних освітніх проєктів.',
+                'man-join-btn': 'Вступити у Viber/Telegram спільноту',
+                'man-doc-btn': 'Документ групи',
+                'media-heading': 'Аудіо-подкасти DeepDive та Відеоматеріали',
+                'media-sub': 'Ознайомлюйтеся з матеріалами RBT англійською та українською мовами з використанням штучного інтелекту (NotebookLM, Samply).',
+                'm1-desc': 'Плейлист із відеопрезентаціями методів викладання та дослідницьких проєктів.',
+                'm2-desc': 'Глибокий діалог про дослідницьке викладання хімії, створений ШІ за авторефератом.',
+                'm3-desc': '«Total Science — fantasy or feasible reality?» у форматі високоякісного аудіо подкасту.',
+                'footer-about': 'Стратегія активізації міжнародних зв’язків та дослідницького викладання хімії ХТФ КПІ ім. Ігоря Сікорського.',
+                'f-nav': 'Навігація',
+                'f-ext': 'Ресурси',
+                'f-contacts': 'Контакти'
+            },
+            en: {
+                'nav-about': 'About',
+                'nav-rbt': 'RBT / RBL',
+                'nav-projects': 'Projects',
+                'nav-journal': 'ROLing Journal',
+                'nav-erasmus': 'Erasmus+',
+                'nav-man': 'JAS & Teachers',
+                'nav-media': 'Media & AI',
+                'join-telegram': 'Telegram Group',
+                'hero-tag': 'Chemical Education Activation Strategy, FCT Igor Sikorsky KPI',
+                'hero-title-1': 'Research-Based Teaching:',
+                'hero-title-2': 'from school experiments to EU Master\'s programs',
+                'hero-desc': 'Moving from memorizing reference textbooks to discovering methods of establishing scientific facts (<strong class="text-slate-900 dark:text-white">Research-Based Teaching / RBT</strong>) and student-driven research (<strong class="text-slate-900 dark:text-white">Research-Based Learning / RBL</strong>).',
+                'hero-btn-tg': 'Join Community',
+                'hero-btn-projects': 'Explore Projects',
+                'hero-btn-zoom': 'Zoom Sessions',
+                'stat-1': 'New Educational Paradigm',
+                'stat-2': 'KA2 / EMDM / EMJM',
+                'stat-3': 'Engaging Teachers & Students',
+                'author-name': 'Sergii Kontsevoi',
+                'author-title': 'Associate Professor, FCT Igor Sikorsky KPI',
+                'author-goal-title': 'Primary Goal:',
+                'author-goal-text': 'Creating next-generation textbooks, monographs, journals, online resources, and international projects engaging chemistry teachers.',
+                'author-degree-title': 'Academic Contribution:',
+                'author-degree-text': 'Author of Active4th strategy, Polytechnic Chemistry concept, and founder of ROLing Chemistry project.',
+                'pres-2018': '2018 Presentation',
+                'auto-ref': 'Dissertation Abstract',
+                'rbt-title': 'Methodology Transformation: Research Approach (RBT / RBL)',
+                'rbt-subtitle': 'Why legacy chemistry textbooks no longer prepare students for real scientific work and how we are changing this.',
+                'prob-title': 'The Problem with Traditional Textbooks',
+                'prob-1': 'Textbooks act as "fact handbooks" lacking description of the methodology used to establish them.',
+                'prob-2': 'Lack of experimental setup schemes, raw data, and interpretation algorithms.',
+                'prob-3': 'Undergraduate students lack hands-on research engagement, leading to a qualification gap in Master\'s studies.',
+                'sol-title': 'Active4th Solution (Know How to Establish Facts)',
+                'sol-1': '<strong>Research-Based Teaching (RBT):</strong> teaching chemistry through the history and logic of discovering physicochemical facts.',
+                'sol-2': '<strong>Research-Based Learning (RBL):</strong> involving students and JAS high school scholars in conducting their own experiments on relevant topics.',
+                'sol-3': 'Leveraging generative AI (NotebookLM, DeepDive, audio podcasts) for accelerated immersive scientific learning.',
+                'projects-tag': 'Ecosystem of Initiatives',
+                'projects-heading': 'Key Projects and Educational Journals',
+                'p1-desc': 'A model for transitioning to research-based learning. Interactive textbook resource integrating chemical technology, general chemistry, and history of discovery.',
+                'p2-desc': 'Virtual chemical plants and technological process simulation for distance learning and engineering training.',
+                'p3-desc': 'Simulation of real chemical engineering environments jointly with the Faculty of Informatics and Computer Science (FICS).',
+                'p4-desc': 'Interdisciplinary FCT project with FPE (Thermal Power) and FBT (Biotechnology) for environmental problem solving.',
+                'p5-desc': 'Faculty-wide project across all FCT departments developing advanced sorption materials and water purification technologies.',
+                'p6-desc': 'New-type journal concept for JAS, foreign university partners, and teachers on historical prerequisites of scientific discoveries.',
+                'journal-main-desc': '<strong>Research-Oriented Learning Chemistry</strong> — a journal where researchers from top publications (Chemical Science, Open Access) provide adapted analysis of their articles for undergraduate and Master\'s students.',
+                'j-step1-t': 'Didactic Adaptation of Results:',
+                'j-step1-d': 'Authors describe necessary knowledge, skills, and experimental setups required for conscious participation in their research.',
+                'j-step2-t': 'Student-to-Scientist Bridge:',
+                'j-step2-d': 'Materials are adapted for beginners (JAS high school students) as part of an introductory new-type chemistry course.',
+                'btn-submit-article': 'Author Guidelines & Submission',
+                'btn-journal-doc': 'Journal Concept (Doc)',
+                'erasmus-title': 'Joint Master\'s Programs (EMDM / EMJM)',
+                'erasmus-sub': 'Developing double-degree educational programs with European universities (Polish Polytechnics, Leiden University / LERU).',
+                'e1-text': 'Digital twins of chemical reactors and systems. Joint project with FICS for Bachelor\'s and Master\'s students.',
+                'e2-text': 'Comprehensive solutions for industrial environmental challenges in collaboration with CEE, FPE, and FBT.',
+                'e3-text': 'Advanced sorption materials, water treatment, and production technologies involving all FCT departments.',
+                'man-heading': 'Inviting Chemistry Teachers & JAS Supervisors',
+                'man-desc': 'The Active4th group connects educators working remotely with prospective students within JAS and international education projects.',
+                'man-join-btn': 'Join Viber/Telegram Community',
+                'man-doc-btn': 'Group Document',
+                'media-heading': 'DeepDive Audio Podcasts & Video Materials',
+                'media-sub': 'Explore RBT materials in English and Ukrainian enhanced by artificial intelligence (NotebookLM, Samply).',
+                'm1-desc': 'Playlist with video presentations of teaching methodology and research projects.',
+                'm2-desc': 'Deep dialogue on research-based chemistry teaching created by AI based on dissertation abstract.',
+                'm3-desc': '"Total Science — fantasy or feasible reality?" in high-quality audio podcast format.',
+                'footer-about': 'Strategy for activating international connections and research-based chemistry teaching at FCT Igor Sikorsky Kyiv Polytechnic Institute.',
+                'f-nav': 'Navigation',
+                'f-ext': 'Resources',
+                'f-contacts': 'Contacts'
+            }
+        };
+
+        let currentLang = 'ua';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ua' ? 'en' : 'ua';
+            
+            // Update button label to indicate target switchable language
+            document.getElementById('targetLangLabel').innerText = currentLang === 'ua' ? 'EN' : 'UA';
+            
+            // Translate all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang] && i18n[currentLang][key]) {
+                    el.innerHTML = i18n[currentLang][key];
+                }
+            });
+            showToast(currentLang === 'ua' ? 'Мову змінено на українську' : 'Language switched to English');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openZoomModal() {
+            document.getElementById('zoomModal').classList.remove('hidden');
+        }
+
+        function closeZoomModal() {
+            document.getElementById('zoomModal').classList.add('hidden');
+        }
+
+        function openJournalModal() {
+            document.getElementById('journalModal').classList.remove('hidden');
+        }
+
+        function closeJournalModal() {
+            document.getElementById('journalModal').classList.add('hidden');
+        }
+
+        function copyToClipboard(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast('Скопійовано: ' + text);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function setProjectFilter(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+                } else {
+                    btn.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-400');
+                }
+            });
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterProjects() {
+            const query = document.getElementById('projectSearchInput').value.toLowerCase();
+            document.querySelectorAll('.project-card').forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const desc = card.querySelector('p').innerText.toLowerCase();
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
