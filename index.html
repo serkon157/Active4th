@@ -1127,7 +1127,7 @@
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 1120px) {
+    @media (max-width: 1240px) {
       .nav-links {
         display: none;
       }
@@ -1201,8 +1201,9 @@
         <li><a href="#pillars" class="nav-link" data-nav="pillars" id="nav-pillars">Engineering Pillars</a></li>
         <li><a href="#digital" class="nav-link" data-nav="digital" id="nav-digital">Digital Engine</a></li>
         <li><a href="#superman-rbe" class="nav-link" data-nav="superman" id="nav-man">SuperMAN / RBE</a></li>
-        <li><a href="#resources" class="nav-link" data-nav="resources" id="nav-resources">Resources &amp; Links</a></li>
         <li><a href="#partnerships" class="nav-link" data-nav="partnerships" id="nav-partners">Partnerships</a></li>
+        <li><a href="#resources" class="nav-link" data-nav="resources" id="nav-resources">Resources &amp; Media Hub</a></li>
+        <li><a href="#footer" class="nav-link" data-nav="footer" id="nav-contacts">Contacts</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -1223,8 +1224,9 @@
         <li><a href="#pillars" class="mobile-nav-link" onclick="closeMobileMenu()"><span id="mnav-pillars">Engineering Pillars</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="#digital" class="mobile-nav-link" onclick="closeMobileMenu()"><span id="mnav-digital">Digital Engine</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="#superman-rbe" class="mobile-nav-link" onclick="closeMobileMenu()"><span id="mnav-man">SuperMAN / RBE</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
-        <li><a href="#resources" class="mobile-nav-link" onclick="closeMobileMenu()"><span id="mnav-resources">Resources &amp; Links</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="#partnerships" class="mobile-nav-link" onclick="closeMobileMenu()"><span id="mnav-partners">Partnerships</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="#resources" class="mobile-nav-link" onclick="closeMobileMenu()"><span id="mnav-resources">Resources &amp; Media Hub</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="#footer" class="mobile-nav-link" onclick="closeMobileMenu()"><span id="mnav-contacts">Contacts</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
       </ul>
     </div>
   </nav>
@@ -2063,8 +2065,9 @@
         navPillars: 'Engineering Pillars',
         navDigital: 'Digital Engine',
         navMan: 'SuperMAN / RBE',
-        navResources: 'Resources & Links',
+        navResources: 'Resources & Media Hub',
         navPartners: 'Partnerships',
+        navContacts: 'Contacts',
         heroEyebrow: 'International Educational & Scientific Ecosystem',
         heroHeadline: 'Active4th: Collaboration of School, University and Industry through Science and Agentic AI',
         heroSubheadline: 'From restoring children\'s curiosity in the Total Science clubs to developing cutting-edge engineering technologies within the WTiM, Virtual Productions, EcoSolver and SuperMAN projects.',
@@ -2214,8 +2217,9 @@
         navPillars: 'Інженерні напрями',
         navDigital: 'Цифрова платформа',
         navMan: 'SuperMAN / RBE',
-        navResources: 'Ресурси та посилання',
+        navResources: 'Центр ресурсів та медіа',
         navPartners: 'Партнерство',
+        navContacts: 'Контакти',
         heroEyebrow: 'Міжнародна освітньо-наукова екосистема',
         heroHeadline: 'Active4th: Співпраця Школи, Університету та Індустрії через Науку й Агентний AI',
         heroSubheadline: 'Від відновлення дитячої допитливості у наукових клубах Total Science до розробки новітніх інженерних технологій у межах проєктів WTiM, Virtual Productions, EcoSolver та SuperMAN.',
@@ -2396,6 +2400,7 @@
       setElText('nav-man', t.navMan);
       setElText('nav-resources', t.navResources);
       setElText('nav-partners', t.navPartners);
+      setElText('nav-contacts', t.navContacts);
 
       setElText('mnav-about', t.navAbout);
       setElText('mnav-pillars', t.navPillars);
@@ -2403,6 +2408,7 @@
       setElText('mnav-man', t.navMan);
       setElText('mnav-resources', t.navResources);
       setElText('mnav-partners', t.navPartners);
+      setElText('mnav-contacts', t.navContacts);
 
       setElText('hero-eyebrow', t.heroEyebrow);
       setElText('hero-headline', t.heroHeadline);
@@ -2717,7 +2723,7 @@
     }
 
     function setupActiveNavTracking() {
-      var sections = ['about', 'pillars', 'digital', 'superman-rbe', 'resources', 'partnerships'];
+      var sections = ['about', 'pillars', 'digital', 'superman-rbe', 'partnerships', 'resources', 'footer'];
       var navLinks = document.querySelectorAll('.nav-link');
       if (typeof IntersectionObserver === 'undefined') return;
 
