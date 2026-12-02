@@ -1210,6 +1210,8 @@
         <div class="lang-switcher" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn" id="lang-uk" aria-pressed="false" onclick="setLanguage('uk')">UA</button>
           <button type="button" class="lang-btn" id="lang-en" aria-pressed="true" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" id="lang-pl" aria-pressed="false" onclick="setLanguage('pl')">PL</button>
+          <button type="button" class="lang-btn" id="lang-eo" aria-pressed="false" onclick="setLanguage('eo')">EO</button>
         </div>
 
         <button type="button" class="burger-btn" id="burger-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" onclick="toggleMobileMenu()">
@@ -1814,246 +1816,483 @@
     var currentSddStep = 1;
     var currentRoadmapStage = 1;
 
-    /* Grounded strictly in ПосиланняActive4th — items without URLs are omitted */
+    /* Grounded strictly in ПосиланняActive4th — placeholders in section 6 ignored, active links preserved */
     var RESOURCE_REGISTRY = [
       {
         id: 'res-active4th-gh',
         category: 'repo',
-        badgeEn: 'GitHub Repository',
-        badgeUk: 'GitHub-репозиторій',
-        titleEn: 'Active4th Core Repository',
-        titleUk: 'Репозиторій Active4th',
-        descEn: 'Central source repository and documentation for the Active4th / Active Force ecosystem.',
-        descUk: 'Центральний репозиторій коду та документації освітньо-наукової екосистеми Active4th / Active Force.',
+        badge: {
+          en: 'GitHub Repository',
+          uk: 'GitHub-репозиторій',
+          pl: 'Repozytorium GitHub',
+          eo: 'GitHub-deponejo'
+        },
+        title: {
+          en: 'Active4th Core Repository',
+          uk: 'Репозиторій Active4th',
+          pl: 'Główne repozytorium Active4th',
+          eo: 'Ĉefa deponejo de Active4th'
+        },
+        desc: {
+          en: 'Central source repository and documentation for the Active4th / Active Force ecosystem.',
+          uk: 'Центральний репозиторій коду та документації освітньо-наукової екосистеми Active4th / Active Force.',
+          pl: 'Centralne repozytorium kodu i dokumentacji ekosystemu edukacyjno-naukowego Active4th / Active Force.',
+          eo: 'Centra deponejo de kodo kaj dokumentaro por la eduka kaj scienca ekosistemo Active4th / Active Force.'
+        },
         urlDisplay: 'github.com/serkon157/Active4th'
       },
       {
         id: 'res-totalscience-web',
         category: 'repo',
-        badgeEn: 'GitHub Pages Portal',
-        badgeUk: 'Вебпортал GitHub Pages',
-        titleEn: 'Total Science Club Portal',
-        titleUk: 'Портал наукового клубу Total Science',
-        descEn: 'Interactive web portal for the human-centered Total Science community uniting pupils, teachers, and lifelong learners.',
-        descUk: 'Інтерактивний вебсайт людиноцентричного наукового клубу Total Science для школярів, учителів та дослідників.',
+        badge: {
+          en: 'GitHub Pages Portal',
+          uk: 'Вебпортал GitHub Pages',
+          pl: 'Portal GitHub Pages',
+          eo: 'Portalo GitHub Pages'
+        },
+        title: {
+          en: 'Total Science Club Portal',
+          uk: 'Портал наукового клубу Total Science',
+          pl: 'Portal klubu naukowego Total Science',
+          eo: 'Portalo de la scienca klubo Total Science'
+        },
+        desc: {
+          en: 'Interactive web portal for the human-centered Total Science community uniting pupils, teachers, and lifelong learners.',
+          uk: 'Інтерактивний вебсайт людиноцентричного наукового клубу Total Science для школярів, учителів та дослідників.',
+          pl: 'Interaktywny portal internetowy skoncentrowanej na człowieku społeczności Total Science łączącej uczniów, nauczycieli i badaczy.',
+          eo: 'Interaktiva retejo de la homcentra scienca komunumo Total Science kuniganta lernejanojn, instruistojn kaj esploristojn.'
+        },
         urlDisplay: 'serkon157.github.io/TotalScience/'
       },
       {
         id: 'res-superman-gh',
         category: 'repo',
-        badgeEn: 'GitHub Repository',
-        badgeUk: 'GitHub-репозиторій',
-        titleEn: 'SuperMAN / RBE Framework',
-        titleUk: 'Репозиторій СуперМАН (SuperMAN)',
-        descEn: 'Universal Research-Based Education framework repository bridging the Junior Academy of Sciences (MAN) to Master\'s & PhD.',
-        descUk: 'Репозиторій універсальної методології наскрізного дослідницького навчання від МАН до магістратури та аспірантури.',
+        badge: {
+          en: 'GitHub Repository',
+          uk: 'GitHub-репозиторій',
+          pl: 'Repozytorium GitHub',
+          eo: 'GitHub-deponejo'
+        },
+        title: {
+          en: 'SuperMAN / RBE Framework',
+          uk: 'Репозиторій СуперМАН (SuperMAN)',
+          pl: 'Repozytorium SuperMAN / RBE',
+          eo: 'Deponejo SuperMAN / RBE'
+        },
+        desc: {
+          en: 'Universal Research-Based Education framework repository bridging the Junior Academy of Sciences (MAN) to Master\'s & PhD.',
+          uk: 'Репозиторій універсальної методології наскрізного дослідницького навчання від МАН до магістратури та аспірантури.',
+          pl: 'Repozytorium uniwersalnego frameworku RBE przekrojowego kształcenia badawczego od MAN do studiów magisterskich i doktoranckich.',
+          eo: 'Deponejo de la universala RBE-kadro de tra-nivela esplora lernado de MAN ĝis magistraj kaj doktoriĝaj studoj.'
+        },
         urlDisplay: 'github.com/serkon157/SuperMAN'
       },
       {
         id: 'res-yt-short',
         category: 'video',
-        badgeEn: 'YouTube Shorts',
-        badgeUk: 'Коротке відео YouTube',
-        titleEn: 'Active4th Short Video Briefing',
-        titleUk: 'Коротке відео про ініціативу',
-        descEn: 'Concise vertical video introduction to the Active4th vision and STEM engagement mission.',
-        descUk: 'Стисле відеознайомство з концепцією Active4th та місією відновлення зацікавленості у STEM-науках.',
+        badge: {
+          en: 'YouTube Shorts',
+          uk: 'Коротке відео YouTube',
+          pl: 'Krótkie wideo YouTube',
+          eo: 'Mallonga video YouTube'
+        },
+        title: {
+          en: 'Active4th Short Video Briefing',
+          uk: 'Коротке відео про ініціативу',
+          pl: 'Krótkie wprowadzenie wideo do Active4th',
+          eo: 'Mallonga videokonduko al Active4th'
+        },
+        desc: {
+          en: 'Concise vertical video introduction to the Active4th vision and STEM engagement mission.',
+          uk: 'Стисле відеознайомство з концепцією Active4th та місією відновлення зацікавленості у STEM-науках.',
+          pl: 'Zwięzłe wprowadzenie wideo do wizji Active4th oraz misji odbudowy zainteresowania naukami STEM.',
+          eo: 'Konciza videokonduko al la vizio de Active4th kaj la misio restarigi intereson pri STEM-sciencoj.'
+        },
         urlDisplay: 'youtube.com/shorts/spsiXmCgtkA'
       },
       {
         id: 'res-yt-overview',
         category: 'video',
-        badgeEn: 'YouTube Video Overview',
-        badgeUk: 'Відеоогляд YouTube',
-        titleEn: 'Ecosystem Video Overview',
-        titleUk: 'Повний відеоогляд екосистеми',
-        descEn: 'Detailed video walkthrough covering the four engineering pillars, Total Science clubs, and agentic engineering stack.',
-        descUk: 'Детальний відеоогляд чотирьох інженерних напрямів, клубів Total Science та стеку агентної інженерії.',
+        badge: {
+          en: 'YouTube Video Overview',
+          uk: 'Відеоогляд YouTube',
+          pl: 'Przegląd wideo YouTube',
+          eo: 'Videorigardo YouTube'
+        },
+        title: {
+          en: 'Ecosystem Video Overview',
+          uk: 'Повний відеоогляд екосистеми',
+          pl: 'Pełny przegląd wideo ekosystemu',
+          eo: 'Plena videorigardo de la ekosistemo'
+        },
+        desc: {
+          en: 'Detailed video walkthrough covering the four engineering pillars, Total Science clubs, and agentic engineering stack.',
+          uk: 'Детальний відеоогляд чотирьох інженерних напрямів, клубів Total Science та стеку агентної інженерії.',
+          pl: 'Szczegółowy przegląd wideo obejmujący cztery filary inżynieryjne, kluby Total Science oraz stos inżynierii agentowej.',
+          eo: 'Detala videorigardo kovranta la kvar inĝenierajn kolonojn, klubojn Total Science kaj la stakon de agenta inĝenierado.'
+        },
         urlDisplay: 'youtu.be/H37LuMpLxec'
       }
     ];
 
     var HERO_NODES = {
       core: {
-        tagEn: 'Total Science Core',
-        tagUk: 'Ядро Total Science',
-        descEn: 'Schoolchildren, students, teachers and lifelong learners united by curiosity.',
-        descUk: 'Школярі, студенти, вчителі та дослідники будь-якого віку, об\'єднані допитливістю.',
+        tag: { en: 'Total Science Core', uk: 'Ядро Total Science', pl: 'Rdzeń Total Science', eo: 'Kerno Total Science' },
+        desc: {
+          en: 'Schoolchildren, students, teachers and lifelong learners united by curiosity.',
+          uk: 'Школярі, студенти, вчителі та дослідники будь-якого віку, об\'єднані допитливістю.',
+          pl: 'Uczniowie, studenci, nauczyciele i lifelong learners połączeni ciekawością i synergią.',
+          eo: 'Lernejanoj, studentoj, instruistoj kaj lifelong learners kunigitaj per scivolemo kaj sinergio.'
+        },
         href: '#about'
       },
       wtim: {
-        tagEn: 'Pillar 01 · WTiM',
-        tagUk: 'Напрям 01 · WTiM',
-        descEn: 'Water Treatment in the Middle: reagents, membranes, DWSIM & BPMN modelling.',
-        descUk: 'Водопідготовка, реагенти, мембрани, моделювання в DWSIM та оркестрація BPMN.',
+        tag: { en: 'Pillar 01 · WTiM', uk: 'Напрям 01 · WTiM', pl: 'Filar 01 · WTiM', eo: 'Kolono 01 · WTiM' },
+        desc: {
+          en: 'Water Treatment in the Middle: reagents, membranes, DWSIM & BPMN modelling.',
+          uk: 'Водопідготовка, реагенти, мембрани, моделювання в DWSIM та оркестрація BPMN.',
+          pl: 'Uzdatnianie wody, odczynniki, membrany, modelowanie w DWSIM i orkiestracja BPMN.',
+          eo: 'Akvopretigo, reagentoj, membranoj, modeligado en DWSIM kaj BPMN-orkestrado.'
+        },
         href: '#pillar-wtim'
       },
       vp: {
-        tagEn: 'Pillar 02 · Virtual Productions',
-        tagUk: 'Напрям 02 · Virtual Productions',
-        descEn: 'Interdisciplinary synergy of chemists, automation/ICS engineers and IT (CAPE-OPEN & Rust).',
-        descUk: 'Синергія хіміків, фахівців з АСУ ТП та ІТ на базі DWSIM, CAPE-OPEN, Flowable та Rust.',
+        tag: { en: 'Pillar 02 · Virtual Productions', uk: 'Напрям 02 · Virtual Productions', pl: 'Filar 02 · Virtual Productions', eo: 'Kolono 02 · Virtual Productions' },
+        desc: {
+          en: 'Interdisciplinary synergy of chemists, automation/ICS engineers and IT (CAPE-OPEN & Rust).',
+          uk: 'Синергія хіміків, фахівців з АСУ ТП та ІТ на базі DWSIM, CAPE-OPEN, Flowable та Rust.',
+          pl: 'Interdyscyplinarna synergia chemików, automatyków i IT w oparciu o DWSIM, CAPE-OPEN, Flowable i Rust.',
+          eo: 'Interfaka sinergio de kemiistoj, aŭtomatikistoj kaj IT surbaze de DWSIM, CAPE-OPEN, Flowable kaj Rust.'
+        },
         href: '#pillar-vp'
       },
       eco: {
-        tagEn: 'Pillar 03 · EcoSolver',
-        tagUk: 'Напрям 03 · EcoSolver',
-        descEn: '3-sector urban ecology: biogas digestion, sludge energy recovery & EU flue-gas catalysis.',
-        descUk: '3-галузева міська екологія: біогаз, утилізація мулу та каталітичне газоочищення за стандартами ЄС.',
+        tag: { en: 'Pillar 03 · EcoSolver', uk: 'Напрям 03 · EcoSolver', pl: 'Filar 03 · EcoSolver', eo: 'Kolono 03 · EcoSolver' },
+        desc: {
+          en: '3-sector urban ecology: biogas digestion, sludge energy recovery & EU flue-gas catalysis.',
+          uk: '3-галузева міська екологія: біогаз, утилізація мулу та каталітичне газоочищення за стандартами ЄС.',
+          pl: 'Trójsektorowa ekologia miejska: biogaz, utylizacja osadów oraz kataliza gazów spalinowych według norm UE.',
+          eo: '3-sektora urba ekologio: biogaso, energia utiligo de ŝlimo kaj EU-norma purigado de fumgasoj.'
+        },
         href: '#pillar-eco'
       },
       superman: {
-        tagEn: 'Pillar 04 · SuperMAN / RBT',
-        tagUk: 'Напрям 04 · SuperMAN / RBT',
-        descEn: 'Continuous RBE research track from JAS (MAN) to Master\'s & PhD with DigChem4th.',
-        descUk: 'Наскрізний дослідницький трек від МАН до магістратури та аспірантури з аналітичним полем DigChem4th.',
+        tag: { en: 'Pillar 04 · SuperMAN / RBT', uk: 'Напрям 04 · SuperMAN / RBT', pl: 'Filar 04 · SuperMAN / RBT', eo: 'Kolono 04 · SuperMAN / RBT' },
+        desc: {
+          en: 'Continuous RBE research track from JAS (MAN) to Master\'s & PhD with DigChem4th.',
+          uk: 'Наскрізний дослідницький трек від МАН до магістратури та аспірантури з аналітичним полем DigChem4th.',
+          pl: 'Przekrojowe kształcenie badawcze od MAN do studiów magisterskich i doktoranckich z polem DigChem4th.',
+          eo: 'Tra-nivela esplora lernado de MAN ĝis la magistra nivelo kaj PhD kun la analiza kampo DigChem4th.'
+        },
         href: '#superman-rbe'
       }
     };
 
     var HUMAN_ROLES = {
       pupils: {
-        badgeEn: 'Selected Actor Role',
-        badgeUk: 'Обрана роль в екосистемі',
-        titleEn: 'Schoolchildren & Junior Academy of Sciences (JAS / MAN)',
-        titleUk: 'Школярі та вихованці Малої академії наук (МАН)',
-        descEn: 'Instead of passive memorization, pupils enter Total Science clubs driven by curiosity, tackle real university-linked questions, and launch their RBE journey through JAS competitions.',
-        descUk: 'Замість репродуктивного зазубрювання школярі входять у клуби Total Science, вирішують реальні дослідницькі задачі спільно з університетами та стартують у конкурсах МАН.',
-        aiEn: 'AI agents translate complex university papers into age-accessible modules and interactive visualizations while preserving scientific rigor.',
-        aiUk: 'AI-агенти адаптують складні університетські статті у зрозумілі навчальні модулі й візуалізації, зберігаючи наукову точність.'
+        badge: { en: 'Selected Actor Role', uk: 'Обрана роль в екосистемі', pl: 'Wybrana rola w ekosystemie', eo: 'Elektita rolo en la ekosistemo' },
+        title: {
+          en: 'Schoolchildren & Junior Academy of Sciences (JAS / MAN)',
+          uk: 'Школярі та вихованці Малої академії наук (МАН)',
+          pl: 'Uczniowie i wychowankowie Małej Akademii Nauk (MAN / JAS)',
+          eo: 'Lernejanoj kaj partoprenantoj de la Juna Akademio de Sciencoj (MAN / JAS)'
+        },
+        desc: {
+          en: 'Instead of passive memorization, pupils enter Total Science clubs driven by curiosity, tackle real university-linked questions, and launch their RBE journey through JAS competitions.',
+          uk: 'Замість репродуктивного зазубрювання школярі входять у клуби Total Science, вирішують реальні дослідницькі задачі спільно з університетами та стартують у конкурсах МАН.',
+          pl: 'Zamiast odtwórczego wkuwania uczniowie wchodzą do klubów Total Science napędzanych ciekawością, rozwiązują rzeczywiste zadania uczelniane i rozpoczynają ścieżkę RBE w konkursach MAN.',
+          eo: 'Anstataŭ reprodukta parkerigado lernejanoj eniras klubojn Total Science pelatajn de scivolemo, solvas realajn universitatajn taskojn kaj komencas sian RBE-vojon en MAN-konkursoj.'
+        },
+        ai: {
+          en: 'AI agents translate complex university papers into age-accessible modules and interactive visualizations while preserving scientific rigor.',
+          uk: 'AI-агенти адаптують складні університетські статті у зрозумілі навчальні модулі й візуалізації, зберігаючи наукову точність.',
+          pl: 'Agenci SI adaptują złożone publikacje uczelniane w przystępne moduły dydaktyczne i wizualizacje, zachowując rygor naukowy.',
+          eo: 'AI-agentoj adaptas kompleksajn universitatajn artikolojn en alireblajn lernmodulojn kaj bildigojn, konservante sciencan precizecon.'
+        }
       },
       teachers: {
-        badgeEn: 'Selected Actor Role',
-        badgeUk: 'Обрана роль в екосистемі',
-        titleEn: 'Next-Gen Natural Science Teacher (Research Facilitator)',
-        titleUk: 'Вчитель природничих наук нового типу (Модератор досліджень)',
-        descEn: 'Stops being merely a textbook relay and becomes an active moderator and co-researcher in an international network, choosing a scientific specialization (biotech, chemistry, energy, or IT).',
-        descUk: 'Перестає бути лише ретранслятором підручника і стає активним модератором та співдослідником у міжнародній мережі, обираючи власну наукову спеціалізацію.',
-        aiEn: 'Uses Professor-to-Program agentic tools to turn departmental patents and experiments into living school-university projects.',
-        aiUk: 'Використовує агентні інструменти «Professor-to-Program» для перетворення наукових розробок на спільні шкільно-університетські проєкти.'
+        badge: { en: 'Selected Actor Role', uk: 'Обрана роль в екосистемі', pl: 'Wybrana rola w ekosystemie', eo: 'Elektita rolo en la ekosistemo' },
+        title: {
+          en: 'Next-Gen Natural Science Teacher (Research Facilitator)',
+          uk: 'Вчитель природничих наук нового типу (Модератор досліджень)',
+          pl: 'Nauczyciel przedmiotów przyrodniczych nowego typu (Moderator badań)',
+          eo: 'Natursciencisto-instruisto de nova tipo (Esplora moderatoro)'
+        },
+        desc: {
+          en: 'Stops being merely a textbook relay and becomes an active moderator and co-researcher in an international network, choosing a scientific specialization (biotech, chemistry, energy, or IT).',
+          uk: 'Перестає бути лише ретранслятором підручника і стає активним модератором та співдослідником у міжнародній мережі, обираючи власну наукову спеціалізацію.',
+          pl: 'Przestaje być jedynie przekaźnikiem podręcznika i staje się aktywnym moderatorem oraz współbadaczem w międzynarodowej sieci, wybierając własną specjalizację naukową (biotechnologia, chemia, energetyka lub IT).',
+          eo: 'Ĉesas esti nur relajso de la lernolibro kaj fariĝas aktiva moderatoro kaj kunesploristo en internacia reto, elektante propran sciencan specialiĝon (bioteknologio, kemio, energetiko aŭ IT).'
+        },
+        ai: {
+          en: 'Uses Professor-to-Program agentic tools to turn departmental patents and experiments into living school-university projects.',
+          uk: 'Використовує агентні інструменти «Professor-to-Program» для перетворення наукових розробок на спільні шкільно-університетські проєкти.',
+          pl: 'Wykorzystuje narzędzia agentowe „Professor-to-Program” do przekształcania dorobku katedralnego we wspólne projekty szkolno-uczelniane.',
+          eo: 'Uzas agentajn ilojn «Professor-to-Program» por transformi katedrajn patentojn kaj eksperimentojn en komunajn lernej-universitatajn projektojn.'
+        }
       },
       students: {
-        badgeEn: 'Selected Actor Role',
-        badgeUk: 'Обрана роль в екосистемі',
-        titleEn: 'University & PhD Students (Active Scientific Subjects)',
-        titleUk: 'Студенти, магістранти та аспіранти (Суб\'єкти пошуку)',
-        descEn: 'Transforms from a routine lab assistant into a conscious scientific innovator across WTiM, Virtual Productions, EcoSolver, and SuperMAN tracks, publishing monographs and patents.',
-        descUk: 'Переходить із ролі рутинного лаборанта в статус свідомого наукового інноватора у напрямах WTiM, Virtual Productions, EcoSolver та SuperMAN.',
-        aiEn: 'Builds custom Rust SCADA sandboxes, DWSIM twins, and analytical scripts via 3rd-generation Specification-Driven Development.',
-        aiUk: 'Самостійно створює SCADA-пісочниці на Rust, цифрові двійники у DWSIM та аналітичні скрипти через агентну інженерію 3-го покоління.'
+        badge: { en: 'Selected Actor Role', uk: 'Обрана роль в екосистемі', pl: 'Wybrana rola w ekosystemie', eo: 'Elektita rolo en la ekosistemo' },
+        title: {
+          en: 'University & PhD Students (Active Scientific Subjects)',
+          uk: 'Студенти, магістранти та аспіранти (Суб\'єкти пошуку)',
+          pl: 'Studenci i doktoranci (Aktywne podmioty poszukiwań naukowych)',
+          eo: 'Studentoj kaj doktorantoj (Aktivaj subjektoj de scienca serĉado)'
+        },
+        desc: {
+          en: 'Transforms from a routine lab assistant into a conscious scientific innovator across WTiM, Virtual Productions, EcoSolver, and SuperMAN tracks, publishing monographs and patents.',
+          uk: 'Переходить із ролі рутинного лаборанта в статус свідомого наукового інноватора у напрямах WTiM, Virtual Productions, EcoSolver та SuperMAN.',
+          pl: 'Przekształca się z rutynowego laboranta w świadomego innowatora naukowego w ramach ścieżek WTiM, Virtual Productions, EcoSolver i SuperMAN, współtworząc monografie i patenty.',
+          eo: 'Transformiĝas el rutina laboranto en konscian sciencan novigiston en la direktoj WTiM, Virtual Productions, EcoSolver kaj SuperMAN, kunverkante monografiojn kaj patentojn.'
+        },
+        ai: {
+          en: 'Builds custom Rust SCADA sandboxes, DWSIM twins, and analytical scripts via 3rd-generation Specification-Driven Development.',
+          uk: 'Самостійно створює SCADA-пісочниці на Rust, цифрові двійники у DWSIM та аналітичні скрипти через агентну інженерію 3-го покоління.',
+          pl: 'Samodzielnie buduje piaskownice SCADA w języku Rust, cyfrowe bliźniaki w DWSIM i skrypty analityczne dzięki inżynierii agentowej 3. generacji.',
+          eo: 'Memstare konstruas SCADA-sablokestojn en Rust, ciferecajn ĝemelojn en DWSIM kaj analizajn skriptojn per agenta inĝenierado de la 3-a generacio.'
+        }
       },
       lifelong: {
-        badgeEn: 'Selected Actor Role',
-        badgeUk: 'Обрана роль в екосистемі',
-        titleEn: 'Lifelong Learners (Adult Researchers of Any Age)',
-        titleUk: 'Lifelong Learners (Дорослі дослідники будь-якого віку)',
-        descEn: 'Total Science clubs welcome adult learners, engineers, and enthusiasts without formal bureaucratic barriers, fostering cross-generational synergy and citizen science.',
-        descUk: 'Клуби Total Science відкриті без формальних бар\'єрів для дорослих дослідників, інженерів та ентузіастів будь-якого віку для міжпоколінної наукової синергії.',
-        aiEn: 'Accesses open YouTube AI-dubbed courses in 20+ languages and modular next-generation textbooks.',
-        aiUk: 'Отримує безкоштовний доступ до відеокурсів з AI-дубляжем понад 20 мовами світу та модульних підручників нового покоління.'
+        badge: { en: 'Selected Actor Role', uk: 'Обрана роль в екосистемі', pl: 'Wybrana rola w ekosystemie', eo: 'Elektita rolo en la ekosistemo' },
+        title: {
+          en: 'Lifelong Learners (Adult Researchers of Any Age)',
+          uk: 'Lifelong Learners (Дорослі дослідники будь-якого віку)',
+          pl: 'Lifelong Learners (Dorośli badacze w każdym wieku)',
+          eo: 'Lifelong Learners (Plenkreskaj esploristoj de ajna aĝo)'
+        },
+        desc: {
+          en: 'Total Science clubs welcome adult learners, engineers, and enthusiasts without formal bureaucratic barriers, fostering cross-generational synergy and citizen science.',
+          uk: 'Клуби Total Science відкриті без формальних бар\'єрів для дорослих дослідників, інженерів та ентузіастів будь-якого віку для міжпоколінної наукової синергії.',
+          pl: 'Kluby Total Science są otwarte bez formalnych barier dla dorosłych badaczy, inżynierów i pasjonatów w każdym wieku, wspierając międzypokoleniową synergię odkryć.',
+          eo: 'La kluboj Total Science estas malfermitaj sen formalaj baroj por plenkreskaj esploristoj, inĝenieroj kaj entuziasmuloj de ajna aĝo, nutrantaj intergeneracian sinergion.'
+        },
+        ai: {
+          en: 'Accesses open YouTube AI-dubbed courses in 20+ languages and modular next-generation textbooks.',
+          uk: 'Отримує безкоштовний доступ до відеокурсів з AI-дубляжем понад 20 мовами світу та модульних підручників нового покоління.',
+          pl: 'Zyskuje bezpłatny dostęp do materiałów wideo z dubbingiem SI w ponad 20 językach świata oraz modułowych podręczników nowej generacji.',
+          eo: 'Ricevas senpagan aliron al videomaterialoj kun AI-dublado en pli ol 20 lingvoj kaj modulaj lernolibroj de nova generacio.'
+        }
       }
     };
 
     var SUPERMAN_LEVELS = {
       1: {
-        badgeEn: 'Level 1 · Core Innovation',
-        badgeUk: 'Рівень 1 · Авторські розробки',
-        titleEn: 'Authored Patents & Scientific Articles of Departmental Faculty',
-        titleUk: 'Авторські патенти та наукові статті викладачів кафедри',
-        descEn: 'Courses begin directly with living, authored research and patents produced by the department\'s professors, connecting students to active problem-solving from day one.',
-        descUk: 'Курси будуються від живих авторських патентів і наукових статей викладачів кафедри, залучаючи студентів до актуальних досліджень із першого дня.',
-        tagsEn: ['Living Patents', 'Faculty Research', 'Professor-to-Program'],
-        tagsUk: ['Авторські патенти', 'Доробки кафедри', 'Professor-to-Program']
+        badge: { en: 'Level 1 · Core Innovation', uk: 'Рівень 1 · Авторські розробки', pl: 'Poziom 1 · Autorskie innowacje', eo: 'Nivelo 1 · Aŭtoraj novigoj' },
+        title: {
+          en: 'Authored Patents & Scientific Articles of Departmental Faculty',
+          uk: 'Авторські патенти та наукові статті викладачів кафедри',
+          pl: 'Autorskie patenty i artykuły naukowe wykładowców katedry',
+          eo: 'Aŭtoraj patentoj kaj sciencaj artikoloj de la instruistoj de la katedro'
+        },
+        desc: {
+          en: 'Courses begin directly with living, authored research and patents produced by the department\'s professors, connecting students to active problem-solving from day one.',
+          uk: 'Курси будуються від живих авторських патентів і наукових статей викладачів кафедри, залучаючи студентів до актуальних досліджень із першого дня.',
+          pl: 'Kursy rozpoczynają się bezpośrednio od żywych, autorskich patentów i artykułów naukowych wykładowców katedry, włączając studentów w aktywne badania od pierwszego dnia.',
+          eo: 'Kursoj komenciĝas rekte de vivaj aŭtoraj patentoj kaj sciencaj artikoloj de la instruistoj de la katedro, engaĝante studentojn en aktivan esploradon ekde la unua tago.'
+        },
+        tags: {
+          en: ['Living Patents', 'Faculty Research', 'Professor-to-Program'],
+          uk: ['Авторські патенти', 'Доробки кафедри', 'Professor-to-Program'],
+          pl: ['Autorskie patenty', 'Dorobek katedry', 'Professor-to-Program'],
+          eo: ['Aŭtoraj patentoj', 'Katedraj esploroj', 'Professor-to-Program']
+        }
       },
       2: {
-        badgeEn: 'Level 2 · Theoretical Foundation',
-        badgeUk: 'Рівень 2 · Фундаментальна теорія',
-        titleEn: 'Fundamental Classical Laws & Core Scientific Theory',
-        titleUk: 'Фундаментальні класичні закони та теорія',
-        descEn: 'Classical thermodynamics, kinetics, fluid mechanics, and analytical chemistry are taught as essential tools needed to explain and scale Level 1 innovations.',
-        descUk: 'Класичні закони термодинаміки, кінетики, гідродинаміки та аналітичної хімії вивчаються не відірвано, а як інструмент пояснення й масштабування інновацій 1-го рівня.',
-        tagsEn: ['Classical Laws', 'Thermodynamics & Kinetics', 'Problem-Anchored'],
-        tagsUk: ['Класичні закони', 'Фундаментальна база', 'Прикладна мотивація']
+        badge: { en: 'Level 2 · Theoretical Foundation', uk: 'Рівень 2 · Фундаментальна теорія', pl: 'Poziom 2 · Fundamenty teoretyczne', eo: 'Nivelo 2 · Fundamenta teorio' },
+        title: {
+          en: 'Fundamental Classical Laws & Core Scientific Theory',
+          uk: 'Фундаментальні класичні закони та теорія',
+          pl: 'Fundamentalne klasyczne prawa i teoria',
+          eo: 'Fundamentaj klasikaj leĝoj kaj teorio'
+        },
+        desc: {
+          en: 'Classical thermodynamics, kinetics, fluid mechanics, and analytical chemistry are taught as essential tools needed to explain and scale Level 1 innovations.',
+          uk: 'Класичні закони термодинаміки, кінетики, гідродинаміки та аналітичної хімії вивчаються не відірвано, а як інструмент пояснення й масштабування інновацій 1-го рівня.',
+          pl: 'Klasyczne prawa termodynamiki, kinetyki, mechaniki płynów i chemii analitycznej są nauczane jako niezbędne narzędzie wyjaśniania i skalowania innowacji poziomu 1.',
+          eo: 'Klasikaj leĝoj de termodinamiko, kinetiko, fluidmekaniko kaj analiza kemio estas instruataj kiel esenca ilo por klarigi kaj skali novigojn de la 1-a nivelo.'
+        },
+        tags: {
+          en: ['Classical Laws', 'Thermodynamics & Kinetics', 'Problem-Anchored'],
+          uk: ['Класичні закони', 'Фундаментальна база', 'Прикладна мотивація'],
+          pl: ['Klasyczne prawa', 'Baza teoretyczna', 'Motywacja badawcza'],
+          eo: ['Klasikaj leĝoj', 'Teoria bazo', 'Esplora motivado']
+        }
       },
       3: {
-        badgeEn: 'Level 3 · Global Frontier',
-        badgeUk: 'Рівень 3 · Світовий контекст',
-        titleEn: 'Global Scientometric Context (Web of Science / Scopus)',
-        titleUk: 'Світовий наукометричний контекст (Web of Science / Scopus)',
-        descEn: 'Learners benchmark departmental findings against global peer-reviewed literature in Web of Science and Scopus, culminating in collective monographs and modular textbooks.',
-        descUk: 'Здобувачі зіставляють власні результати зі світовим контекстом у базах Web of Science / Scopus, формуючи колективні монографії кафедри та модульні підручники.',
-        tagsEn: ['Web of Science', 'Scopus', 'Collective Monographs'],
-        tagsUk: ['Web of Science', 'Scopus', 'Колективні монографії']
+        badge: { en: 'Level 3 · Global Frontier', uk: 'Рівень 3 · Світовий контекст', pl: 'Poziom 3 · Kontekst światowy', eo: 'Nivelo 3 · Monda kunteksto' },
+        title: {
+          en: 'Global Scientometric Context (Web of Science / Scopus)',
+          uk: 'Світовий наукометричний контекст (Web of Science / Scopus)',
+          pl: 'Światowy kontekst scjentometryczny (Web of Science / Scopus)',
+          eo: 'Monda scientometria kunteksto (Web of Science / Scopus)'
+        },
+        desc: {
+          en: 'Learners benchmark departmental findings against global peer-reviewed literature in Web of Science and Scopus, culminating in collective monographs and modular textbooks.',
+          uk: 'Здобувачі зіставляють власні результати зі світовим контекстом у базах Web of Science / Scopus, формуючи колективні монографії кафедри та модульні підручники.',
+          pl: 'Uczący się porównują wyniki katedralne ze światową literaturą w bazach Web of Science i Scopus, tworząc zbiorowe monografie katedry i podręczniki modułowe.',
+          eo: 'Lernantoj komparas katedrajn rezultojn kun monda literaturo en Web of Science kaj Scopus, kulminante en kolektivaj monografioj kaj modulaj lernolibroj.'
+        },
+        tags: {
+          en: ['Web of Science', 'Scopus', 'Collective Monographs'],
+          uk: ['Web of Science', 'Scopus', 'Колективні монографії'],
+          pl: ['Web of Science', 'Scopus', 'Zbiorowe monografie'],
+          eo: ['Web of Science', 'Scopus', 'Kolektivaj monografioj']
+        }
       }
     };
 
     var SDD_STEPS = {
       1: {
-        layerEn: 'Layer 01 · Operational Prototyping',
-        layerUk: 'Рівень 01 · Оперативне прототипування',
-        titleEn: 'Google AI Studio: Domain-Expert Rapid Prototyping',
-        titleUk: 'Google AI Studio: швидке прототипування експертами',
-        descEn: 'Empowers chemistry, biotechnology, and energy teachers to test hypotheses, adapt lecture concepts, and create compact interactive educational modules in minutes without writing boilerplate code.',
-        descUk: 'Дозволяє викладачам хімії, біотехнологій та енергетики швидко вирішувати локальні науково-освітні задачі й тестувати моделі без залучення програмістів.',
-        outEn: 'Operational scientific prompts, laboratory calculators & RBE micro-modules',
-        outUk: 'Оперативні наукові інструменти, розрахункові модулі та RBE-прототипи'
+        layer: {
+          en: 'Layer 01 · Operational Prototyping',
+          uk: 'Рівень 01 · Оперативне прототипування',
+          pl: 'Warstwa 01 · Prototypowanie operacyjne',
+          eo: 'Tavolo 01 · Operacia prototipado'
+        },
+        title: {
+          en: 'Google AI Studio: Domain-Expert Rapid Prototyping',
+          uk: 'Google AI Studio: швидке прототипування експертами',
+          pl: 'Google AI Studio: szybkie prototypowanie przez ekspertów',
+          eo: 'Google AI Studio: rapida prototipado fare de spertuloj'
+        },
+        desc: {
+          en: 'Empowers chemistry, biotechnology, and energy teachers to test hypotheses, adapt lecture concepts, and create compact interactive educational modules in minutes without writing boilerplate code.',
+          uk: 'Дозволяє викладачам хімії, біотехнологій та енергетики швидко вирішувати локальні науково-освітні задачі й тестувати моделі без залучення програмістів.',
+          pl: 'Umożliwia wykładowcom chemii, biotechnologii i energetyki szybkie rozwiązywanie lokalnych, zwartych zadań naukowo-edukacyjnych bez udziału zawodowych programistów.',
+          eo: 'Ebligas al instruistoj de kemio, bioteknologio kaj energetiko rapide solvi lokajn, kompaktajn sciencajn kaj edukajn taskojn sen profesiaj programistoj.'
+        },
+        out: {
+          en: 'Operational scientific prompts, laboratory calculators & RBE micro-modules',
+          uk: 'Оперативні наукові інструменти, розрахункові модулі та RBE-прототипи',
+          pl: 'Operacyjne narzędzia naukowe, kalkulatory laboratoryjne i mikro-moduły RBE',
+          eo: 'Operaciaj sciencaj iloj, laboratoriaj kalkuliloj kaj RBE-mikromoduloj'
+        }
       },
       2: {
-        layerEn: 'Layer 02 · Specification-Driven Development (SDD)',
-        layerUk: 'Рівень 02 · Розробка на основі специфікацій (SDD)',
-        titleEn: 'Antigravity + Stitch + OpenSpec: Spec-to-Software Pipeline',
-        titleUk: 'Antigravity + Stitch + OpenSpec: від специфікації до системи',
-        descEn: 'A universal Specification-Driven Development stack turning structured domain specifications into production code, interactive user interfaces, and simulation infrastructure.',
-        descUk: 'Універсальний стек SDD, що перетворює чіткі науково-методичні специфікації на готовий програмний код, інтерфейси та освітню інфраструктуру.',
-        outEn: 'Full-stack educational portals, DWSIM wrappers & interactive simulators',
-        outUk: 'Вебпортали, інтерфейси цифрових двійників та інтерактивні симулятори'
+        layer: {
+          en: 'Layer 02 · Specification-Driven Development (SDD)',
+          uk: 'Рівень 02 · Розробка на основі специфікацій (SDD)',
+          pl: 'Warstwa 02 · Specification-Driven Development (SDD)',
+          eo: 'Tavolo 02 · Specification-Driven Development (SDD)'
+        },
+        title: {
+          en: 'Antigravity + Stitch + OpenSpec: Spec-to-Software Pipeline',
+          uk: 'Antigravity + Stitch + OpenSpec: від специфікації до системи',
+          pl: 'Antigravity + Stitch + OpenSpec: od specyfikacji do oprogramowania',
+          eo: 'Antigravity + Stitch + OpenSpec: de specifoj al programaro'
+        },
+        desc: {
+          en: 'A universal Specification-Driven Development stack turning structured domain specifications into production code, interactive user interfaces, and simulation infrastructure.',
+          uk: 'Універсальний стек SDD, що перетворює чіткі науково-методичні специфікації на готовий програмний код, інтерфейси та освітню інфраструктуру.',
+          pl: 'Uniwersalny stos SDD do tworzenia kodu programowego, interfejsów i infrastruktury edukacyjnej w oparciu o jasne specyfikacje dziedzinowe.',
+          eo: 'Universala stako SDD por krei programkodon, interfacojn kaj edukan infrastrukturon surbaze de klaraj fakaj specifoj.'
+        },
+        out: {
+          en: 'Full-stack educational portals, DWSIM wrappers & interactive simulators',
+          uk: 'Вебпортали, інтерфейси цифрових двійників та інтерактивні симулятори',
+          pl: 'Portale edukacyjne, interfejsy cyfrowych bliźniaków i interaktywne symulatory',
+          eo: 'Edukpordegoj, interfacoj de ciferecaj ĝemeloj kaj interaktivaj simuliloj'
+        }
       },
       3: {
-        layerEn: 'Layer 03 · Agentic Workflow Orchestration',
-        layerUk: 'Рівень 03 · Агентна оркестрація процесів',
-        titleEn: 'Hermes Agent & Pi Agent (with IDE Rails)',
-        titleUk: 'Hermes Agent та Pi Agent (із IDE Rails)',
-        descEn: 'Orchestrates complex learning and research workflows under strict engineering guardrails, automating Professor-to-Program course synthesis and research tracking.',
-        descUk: 'Оркеструють навчальні та дослідницькі конвеєри під контролем IDE Rails, автоматизуючи трансформацію наукових статей у навчальні модулі.',
-        outEn: 'Automated Professor-to-Program pipelines & BPMN research workflows',
-        outUk: 'Автоматизовані конвеєри «Professor-to-Program» та дослідницькі BPMN-процеси'
+        layer: {
+          en: 'Layer 03 · Agentic Workflow Orchestration',
+          uk: 'Рівень 03 · Агентна оркестрація процесів',
+          pl: 'Warstwa 03 · Orkiestracja agentowa procesów',
+          eo: 'Tavolo 03 · Agenta orkestrado de procezoj'
+        },
+        title: {
+          en: 'Hermes Agent & Pi Agent (with IDE Rails)',
+          uk: 'Hermes Agent та Pi Agent (із IDE Rails)',
+          pl: 'Hermes Agent i Pi Agent (z IDE Rails)',
+          eo: 'Hermes Agent kaj Pi Agent (kun IDE Rails)'
+        },
+        desc: {
+          en: 'Orchestrates complex learning and research workflows under strict engineering guardrails, automating Professor-to-Program course synthesis and research tracking.',
+          uk: 'Оркеструють навчальні та дослідницькі конвеєри під контролем IDE Rails, автоматизуючи трансформацію наукових статей у навчальні модулі.',
+          pl: 'Narzędzia agentowej orkiestracji procesów dydaktycznych i badawczych pod kontrolą IDE Rails, automatyzujące potoki „Professor-to-Program”.',
+          eo: 'Iloj de agenta orkestrado de lernaj kaj esploraj procezoj sub kontrolo de IDE Rails, aŭtomatigantaj «Professor-to-Program».'
+        },
+        out: {
+          en: 'Automated Professor-to-Program pipelines & BPMN research workflows',
+          uk: 'Автоматизовані конвеєри «Professor-to-Program» та дослідницькі BPMN-процеси',
+          pl: 'Zautomatyzowane potoki „Professor-to-Program” i badawcze procesy BPMN',
+          eo: 'Aŭtomatigitaj duktoj «Professor-to-Program» kaj esploraj BPMN-procezoj'
+        }
       },
       4: {
-        layerEn: 'Layer 04 · Zero-Barrier Global Distribution',
-        layerUk: 'Рівень 04 · Глобальна мовна доступність',
-        titleEn: 'YouTube AI Multilingual Dubbing (20+ Languages)',
-        titleUk: 'YouTube AI Dubbing (понад 20 мов світу)',
-        descEn: 'Removes language barriers across international consortiums by distributing lectures, lab demonstrations, and RBE workshops free of charge with automatic AI dubbing.',
-        descUk: 'Усуває мовні бар\'єри між школами та університетами різних країн завдяки безкоштовному поширенню відеоматеріалів з автоматичним AI-дубляжем.',
-        outEn: 'Open multilingual STEM video library accessible worldwide',
-        outUk: 'Відкрита багатомовна бібліотека відеоматеріалів для партнерів у всьому світі'
+        layer: {
+          en: 'Layer 04 · Zero-Barrier Global Distribution',
+          uk: 'Рівень 04 · Глобальна мовна доступність',
+          pl: 'Warstwa 04 · Globalna dostępność językowa',
+          eo: 'Tavolo 04 · Tutmonda lingva alirebleco'
+        },
+        title: {
+          en: 'YouTube AI Multilingual Dubbing (20+ Languages)',
+          uk: 'YouTube AI Dubbing (понад 20 мов світу)',
+          pl: 'YouTube AI Dubbing (ponad 20 języków świata)',
+          eo: 'YouTube AI Dubbing (pli ol 20 lingvoj de la mondo)'
+        },
+        desc: {
+          en: 'Removes language barriers across international consortiums by distributing lectures, lab demonstrations, and RBE workshops free of charge with automatic AI dubbing.',
+          uk: 'Усуває мовні бар\'єри між школами та університетами різних країн завдяки безкоштовному поширенню відеоматеріалів з автоматичним AI-дубляжем.',
+          pl: 'Bezpłatna dystrybucja materiałów wideo za pośrednictwem YouTube z automatycznym dubbingiem przez sztuczną inteligencję na ponad 20 języków świata w celu przezwyciężenia barier językowych.',
+          eo: 'Senpaga distribuo de videomaterialoj per YouTube kun aŭtomata dublado de artefarita inteligento en pli ol 20 lingvojn de la mondo por superi lingvajn barojn.'
+        },
+        out: {
+          en: 'Open multilingual STEM video library accessible worldwide',
+          uk: 'Відкрита багатомовна бібліотека відеоматеріалів для партнерів у всьому світі',
+          pl: 'Otwarta wielojęzyczna biblioteka materiałów wideo dla partnerów na całym świecie',
+          eo: 'Malferma plurlingva biblioteko de videomaterialoj por partneroj tra la tuta mondo'
+        }
       }
     };
 
     var ROADMAP_STAGES = {
       1: {
-        badgeEn: 'Active Focus · Stage 01',
-        badgeUk: 'Деталі етапу · Етап 01',
-        titleEn: 'Stage 1: Audit & Prototyping',
-        titleUk: 'Етап 1: Аудит та Прототипування',
-        descEn: 'Departments inventory faculty patents and peer-reviewed papers, transform them into modular AI-based courses using Professor-to-Program pipelines, and deploy initial pilot digital twins.',
-        descUk: 'Кафедри проводять діджиталізацію власних статей і патентів, створюють перші AI-курси на базі авторських розробок та запускають пілотні цифрові двійники.'
+        badge: { en: 'Active Focus · Stage 01', uk: 'Деталі етапу · Етап 01', pl: 'Szczegóły etapu · Etap 01', eo: 'Detaloj de etapo · Etapo 01' },
+        title: {
+          en: 'Stage 1: Audit & Prototyping',
+          uk: 'Етап 1: Аудит та Прототипування',
+          pl: 'Etap 1: Audyt i prototypowanie',
+          eo: 'Etapo 1: Revizio kaj prototipado'
+        },
+        desc: {
+          en: 'Departments inventory faculty patents and peer-reviewed papers, transform them into modular AI-based courses using Professor-to-Program pipelines, and deploy initial pilot digital twins.',
+          uk: 'Кафедри проводять діджиталізацію власних статей і патентів, створюють перші AI-курси на базі авторських розробок та запускають пілотні цифрові двійники.',
+          pl: 'Katedry przeprowadzają cyfryzację własnych artykułów i patentów, tworzą pierwsze kursy AI-based na bazie autorskich prac oraz uruchamiają pilotażowe cyfrowe bliźniaki.',
+          eo: 'Katedroj ciferecigas siajn artikolojn kaj patentojn, kreas la unuajn AI-based kursojn surbaze de aŭtoraj atingoj kaj lanĉas pilotajn ciferecajn ĝemelojn.'
+        }
       },
       2: {
-        badgeEn: 'Active Focus · Stage 02',
-        badgeUk: 'Деталі етапу · Етап 02',
-        titleEn: 'Stage 2: Building the Network',
-        titleUk: 'Етап 2: Формування Мережі',
-        descEn: 'Launch Total Science Clubs communities in partnership with school natural science teachers, organize RBE competitions grounded in departmental research topics, and publish collective monographs.',
-        descUk: 'Запуск спільнот Total Science Clubs у співпраці зі шкільними вчителями природничих наук, проведення конкурсів RBE за кафедральними темами та видання кафедральних монографій.'
+        badge: { en: 'Active Focus · Stage 02', uk: 'Деталі етапу · Етап 02', pl: 'Szczegóły etapu · Etap 02', eo: 'Detaloj de etapo · Etapo 02' },
+        title: {
+          en: 'Stage 2: Building the Network',
+          uk: 'Етап 2: Формування Мережі',
+          pl: 'Etap 2: Budowa sieci',
+          eo: 'Etapo 2: Formado de la reto'
+        },
+        desc: {
+          en: 'Launch Total Science Clubs communities in partnership with school natural science teachers, organize RBE competitions grounded in departmental research topics, and publish collective monographs.',
+          uk: 'Запуск спільнот Total Science Clubs у співпраці зі шкільними вчителями природничих наук, проведення конкурсів RBE за кафедральними темами та видання кафедральних монографій.',
+          pl: 'Uruchomienie społeczności Total Science Clubs we współpracy z nauczycielami przedmiotów przyrodniczych, organizacja konkursów RBE na bazie tematów katedralnych oraz wydawanie monografii katedralnych.',
+          eo: 'Lanĉo de komunumoj Total Science Clubs kunlabore kun naturscienaj instruistoj, okazigo de RBE-konkursoj surbaze de katedraj temoj kaj eldono de katedraj monografioj.'
+        }
       },
       3: {
-        badgeEn: 'Active Focus · Stage 03',
-        badgeUk: 'Деталі етапу · Етап 03',
-        titleEn: 'Stage 3: Scaling',
-        titleUk: 'Етап 3: Масштабування',
-        descEn: 'Launch cross-border joint bachelor\'s and master\'s educational programmes, publish next-generation modular textbooks, and integrate industrial partners into live research consortia.',
-        descUk: 'Запуск спільних освітніх програм бакалаврату та магістратури з європейськими партнерами, створення підручників нового покоління та залучення індустріальних партнерів.'
+        badge: { en: 'Active Focus · Stage 03', uk: 'Деталі етапу · Етап 03', pl: 'Szczegóły etapu · Etap 03', eo: 'Detaloj de etapo · Etapo 03' },
+        title: {
+          en: 'Stage 3: Scaling',
+          uk: 'Етап 3: Масштабування',
+          pl: 'Etap 3: Skalowanie',
+          eo: 'Etapo 3: Skalado'
+        },
+        desc: {
+          en: 'Launch cross-border joint bachelor\'s and master\'s educational programmes, publish next-generation modular textbooks, and integrate industrial partners into live research consortia.',
+          uk: 'Запуск спільних освітніх програм бакалаврату та магістратури з європейськими партнерами, створення підручників нового покоління та залучення індустріальних партнерів.',
+          pl: 'Uruchomienie wspólnych programów kształcenia na poziomie licencjackim i magisterskim z partnerami europejskimi, tworzenie podręczników nowej generacji i angażowanie partnerów przemysłowych.',
+          eo: 'Lanĉo de komunaj edukaj programoj de bakalaŭro kaj magistro kun eŭropaj partneroj, kreo de lernolibroj de nova generacio kaj altiro de industriaj partneroj.'
+        }
       }
     };
 
@@ -2206,7 +2445,7 @@
         ftLegalBadge: 'Erasmus+ Legal Notice',
         ftLegalTitle: 'Disclaimer & Attribution',
         ftDisclaimer: 'The Active4th / Active Force ecosystem is structured in alignment with Erasmus+ (KA220-HED), Horizon Europe, and European Green Deal frameworks. Views and educational concepts presented in this portal reflect those of the initiative authors only and do not necessarily represent the official position of the European Union or the European Education and Culture Executive Agency (EACEA).',
-        ftSourcesNote: 'Content grounded in Active4th Master Web Content (EN/UA), Active4th Web Design Specification, and verified repository registry.',
+        ftSourcesNote: 'Content grounded in Active4th Master Web Content (UA/EN/PL/EO), Active4th Web Design Specification, and verified repository registry.',
         ftCopyright: '© 2026 Active4th / Active Force Initiative.',
         ftVersion: 'Portal Release 2026.12'
       },
@@ -2284,7 +2523,7 @@
         p2Badge: 'Напрям 02 · Virtual Productions (VP)',
         p2Title: 'Virtual Productions: Міждисциплінарна синергія хіміків, спеціалістів з автоматичного керування та IT',
         p2Desc: 'Подолання ізольованості між фахівцями хімічної інженерії, АСУ ТП та кібербезпеки через створення єдиного цифрового навчального середовища.',
-        p2f1: '<strong>Спільний перший рік:</strong> Формування перехресних компетенцій у студентів усіх трьох напрямів перед глибокою спеціалізацією.',
+        p2f1: '<strong>Спільний перший рік:</strong> Формування перехресних компетенцій у студентів усіх tri напрямів перед глибокою спеціалізацією.',
         p2f2: '<strong>Моделювання процесів:</strong> Використання середовища DWSIM та міжнародних відкритих стандартів CAPE-OPEN (Computer-Aided Process Engineering).',
         p2f3: '<strong>Оркестрація workflows:</strong> Застосування двигуна BPMN (Flowable) для управління технологічними регламентами із дотриманням суворої фінтех-дисципліни.',
         p2f4: '<strong>Високопродуктивний стек:</strong> Використання мови Rust для розробки надійних модулів та студентських SCADA-пісочниць.',
@@ -2358,9 +2597,313 @@
         ftLegalBadge: 'Правове застереження Erasmus+',
         ftLegalTitle: 'Дисклеймер та авторство',
         ftDisclaimer: 'Екосистема Active4th / Active Force узгоджена з пріоритетами Erasmus+ (KA220-HED), Horizon Europe та European Green Deal. Погляди та освітні концепції, представлені на цьому порталі, відображають позицію авторів ініціативи і не обов\'язково є офіційною позицією Європейського Союзу або Виконавчого агентства EACEA.',
-        ftSourcesNote: 'Матеріали порталу базуються на уніфікованому майстер-документі Active4th (UA/EN), дизайн-специфікації та реєстрі «ПосиланняActive4th».',
+        ftSourcesNote: 'Матеріали порталу базуються на уніфікованому майстер-документі Active4th (UA/EN/PL/EO), дизайн-специфікації та реєстрі «ПосиланняActive4th».',
         ftCopyright: '© 2026 Active4th / Active Force Initiative.',
         ftVersion: 'Реліз порталу 2026.12'
+      },
+      pl: {
+        skip: 'Przejdź do głównej treści',
+        brandSub: 'Ekosystem Active Force',
+        navAbout: 'O inicjatywie',
+        navPillars: 'Kierunki inżynieryjne',
+        navDigital: 'Platforma cyfrowa',
+        navMan: 'SuperMAN / RBE',
+        navResources: 'Zasoby i media',
+        navPartners: 'Partnerstwo',
+        navContacts: 'Kontakt',
+        heroEyebrow: 'Międzynarodowy ekosystem edukacyjno-naukowy',
+        heroHeadline: 'Active4th: Współpraca szkoły, uczelni i przemysłu poprzez naukę i agentową SI',
+        heroSubheadline: 'Od odbudowy dziecięcej ciekawości w klubach naukowych Total Science po opracowywanie nowatorskich technologii inżynieryjnych w ramach projektów WTiM, Virtual Productions, EcoSolver i SuperMAN.',
+        ctaPrimary: 'Poznaj kierunki inżynieryjne',
+        ctaSecondary: 'Dołącz do konsorcjum',
+        heroMapLabel: 'Interaktywna architektura ekosystemu',
+        heroMapHint: 'Wybierz węzeł',
+        heroNodeJump: 'Szczegóły',
+        svgCoreSub: 'RDZEŃ LUDZKI',
+        svgWtimSub: 'Woda i odczynniki',
+        svgVpSub: 'Wirtualne produkcje',
+        svgEcoSub: 'Ekologia miejska',
+        svgManSub: 'Uniwersalny RBE',
+        svgRingLabel: 'INŻYNIERIA AGENTOWA 3. GENERACJI I SDD',
+        m1Label: 'Zakres dziedzinowy',
+        m1Title: 'Kierunki inżynieryjne',
+        m1Desc: 'Pełne pokrycie inżynierii chemicznej, automatyki, biotechnologii i ciepłownictwa.',
+        m2Label: 'Dostęp globalny',
+        m2Title: 'Języków automatycznego dubbingu',
+        m2Desc: 'Rozpowszechnianie treści edukacyjnych za pośrednictwem platformy YouTube z tłumaczeniem SI.',
+        m3Label: 'Paradygmat tworzenia',
+        m3Title: 'Generacja inżynierii agentowej',
+        m3Desc: 'Tworzenie oprogramowania bezpośrednio przez ekspertów dziedzinowych (wykładowców i studentów).',
+        m4Label: 'Ciągłość badawcza',
+        m4Title: 'Ciągła ścieżka badawcza',
+        m4Desc: 'Przekrojowe kształcenie od Małej Akademii Nauk (MAN / JAS) po studia magisterskie i doktoranckie.',
+        aboutEyebrow: 'Czynnik ludzki w centrum i pedagogika RBE',
+        aboutTitle: 'Przezwyciężenie kryzysu edukacji STEM poprzez kluby naukowe Total Science',
+        aboutLede: 'Współczesna wyższa i szkolna edukacja inżynieryjna cierpi z powodu kryzysu utraty zainteresowania uczących się, spowodowanego sztywną biurokracją akademicką, przestarzałą bazą teoretyczną i brakiem rzeczywistych poszukiwań naukowych. Active4th zastępuje odtwórcze poznawanie pedagogiką Research-Based Education (RBE / RBT).',
+        phil1Badge: 'Pedagogika RBE / RBT',
+        phil1Title: 'Od odtwórczego wkuwania do generowania nowej wiedzy',
+        phil1Desc: 'Wdrożenie pedagogiki badawczo-dydaktycznej w szkołach i na uczelniach przekształca odtwórcze poznawanie faktów w aktywny proces generowania nowej wiedzy.',
+        phil2Badge: 'Nauczyciel nowego typu',
+        phil2Title: 'Nauczyciele jako międzynarodowi współbadacze',
+        phil2Desc: 'Szkolny nauczyciel przedmiotów przyrodniczych wybiera własną specjalizację naukową (biotechnologia, inżynieria chemiczna, energetyka lub IT) i angażuje uczniów do wspólnych projektów uczelnianych.',
+        phil3Badge: 'Rower dla umysłu',
+        phil3Title: 'SI wzmacnia ludzki intelekt, nigdy go nie zastępuje',
+        phil3Desc: 'Idąc za tezą Steve’a Jobsa o komputerze jako „rowerze dla ludzkiego umysłu”, agenci SI przejmują rutynowe adaptowanie tekstów i modelowanie, pozostawiając człowiekowi twórcze poszukiwania naukowe.',
+        nucCenterTag: 'Rdzeń skoncentrowany na człowieku',
+        nucCenterTitle: 'Klub naukowy „Total Science”',
+        nucCenterSub: 'Otwarta przestrzeń bez formalnych barier, w której decydującym czynnikiem jest dziecięca ciekawość, dążenie do odkryć i zbiorowa synergia.',
+        rolePupilsLbl: 'Uczniowie i MAN',
+        rolePupilsSub: 'Start przez Total Science i MAN',
+        roleTeachersLbl: 'Nauczyciel nowego typu',
+        roleTeachersSub: 'Moderator i współbadacz',
+        roleStudentsLbl: 'Studenci i doktoranci',
+        roleStudentsSub: 'Licencjat · Magisterium · Doktorat',
+        roleLifelongLbl: 'Lifelong Learners',
+        roleLifelongSub: 'Dorośli badacze w każdym wieku',
+        orbitalLabel: 'Połączenia orbitalne:',
+        roleAiLabel: 'Wzmocnienie SI („Rower dla umysłu”)',
+        pillarsEyebrow: 'Cztery filary inżynieryjne · Architektura sekwencyjna',
+        pillarsTitle: 'Kierunki inżynieryjne łączące chemię, automatykę, ekologię i RBE',
+        pillarsLede: 'Każdy filar kotwiczy rzeczywiste wyzwania przemysłowe w zintegrowanym cyfrowym i badawczym programie kształcenia.',
+        p1Badge: 'Filar 01 · WTiM',
+        p1Title: 'WTiM: Uzdatnianie wody, odczynniki i materiałoznawstwo',
+        p1Desc: 'Odnowienie kształcenia chemiczno-technologicznego poprzez uniwersalny pryzmat procesów oczyszczania wody i syntezy nowych materiałów.',
+        p1f1: '<strong>Dwuetapowa struktura studiów magisterskich:</strong> Pierwszy rok poświęcony jest badaniom materiałów i odczynników w ramach różnych działów chemii, drugi rok — specjalizacji w jednym kierunku (ewentualnie ukierunkowanej na uzdatnianie wody).',
+        p1f2: '<strong>Inżynieria chemiczna odczynników:</strong> Synteza i skalowanie przemysłowych koagulantów, flokulantów, żywic jonowymiennych oraz membran odwróconej osmozy / nanofiltracyjnych.',
+        p1f3: '<strong>Cyfryzacja i BPMN:</strong> Modelowanie procesów chemiczno-technologicznych w środowisku DWSIM oraz modelowanie badań chemicznych również w oparciu o BPMN (Flowable) lub YAWL.',
+        p1f4: '<strong>Agentowa adaptacja „Professor-to-Program”:</strong> Programowa transformacja dorobku naukowego wykładowców w moduły dydaktyczne za pomocą SI (Antigravity, Hermes i/lub Pi Agents) oraz integracja z IONiC VIPEr (ACS).',
+        p2Badge: 'Filar 02 · Virtual Productions (VP)',
+        p2Title: 'Virtual Productions: Interdyscyplinarna synergia chemików, specjalistów od automatyki i IT',
+        p2Desc: 'Przezwyciężenie izolacji między specjalistami inżynierii chemicznej, systemów sterowania procesami przemysłowymi (ICS) i cyberbezpieczeństwa poprzez stworzenie jednolitego cyfrowego środowiska edukacyjnego.',
+        p2f1: '<strong>Wspólny pierwszy rok:</strong> Kształtowanie kompetencji przekrojowych u studentów wszystkich trzech kierunków przed głęboką specjalizacją.',
+        p2f2: '<strong>Modelowanie procesów:</strong> Wykorzystanie środowiska DWSIM oraz międzynarodowych otwartych standardów CAPE-OPEN (Computer-Aided Process Engineering).',
+        p2f3: '<strong>Orkiestracja workflows:</strong> Zastosowanie silnika BPMN (Flowable) do zarządzania regulaminami technologicznymi z zachowaniem ścisłej dyscypliny rodem z fintech.',
+        p2f4: '<strong>Wysokowydajny stos:</strong> Wykorzystanie języka Rust do tworzenia niezawodnych modułów i studenckich piaskownic SCADA.',
+        p3Badge: 'Filar 03 · EcoSolver',
+        p3Title: 'EcoSolver: Trójsektorowa ekologia miejska i efektywność energetyczna',
+        p3Desc: 'Przejście od „biurokratycznej ekologii” do rzeczywistej modernizacji technologicznej miejskiej infrastruktury oczyszczania ścieków i utylizacji odpadów.',
+        p3Tag1: 'Inżynieria chemiczna',
+        p3Tag2: 'Biotechnologia',
+        p3Tag3: 'Ciepłownictwo',
+        p3Tag4: 'Standardy UE gazów spalinowych',
+        p3f1: '<strong>Synergia 3 sektorów:</strong> Bezpośrednia współpraca specjalistów z Inżynierii chemicznej, Biotechnologii i Ciepłownictwa.',
+        p3f2: '<strong>Oczyszczanie biochemiczne i biogaz:</strong> Beztlenowa fermentacja ścieków w komorach fermentacyjnych z wytwarzaniem biogazu dla systemów ogrzewania.',
+        p3f3: '<strong>Energetyczna utylizacja osadów:</strong> Spalanie osadów przefermentowanych w celu wytwarzania pary wysokociśnieniowej i energii elektrycznej.',
+        p3f4: '<strong>Nowoczesne oczyszczanie gazów spalinowych według standardów UE:</strong> Opracowanie nowych katalizatorów przez inżynierów chemików, co pozwala budować kompleksy z kominami o wysokości 2–3 m bezpośrednio w granicach miast (na podstawie doświadczeń Skandynawii i Szwajcarii).',
+        p4Badge: 'Filar 04 · SuperMAN / RBT',
+        p4Title: 'SuperMAN: Przekrojowe kształcenie badawcze od MAN do studiów magisterskich i PhD',
+        p4Desc: 'Uniwersalne rozszerzenie metodologii RBE (odpowiednik WTiM) na dowolną katedrę kierunkową, przekształcające ucznia i studenta w świadomego innowatora naukowego.',
+        p4Tag3: 'Spektrofotometria',
+        p4Tag4: 'Chromatografia',
+        p4Tag5: 'Rentgenografia',
+        p4f1: '<strong>Transformacja ról:</strong> Uczący się staje się podmiotem poszukiwań naukowych zamiast rutynowego laboranta; wykładowca przechodzi w rolę strategicznego mentora.',
+        p4f2: '<strong>Pole analityczne „DigChem4th”:</strong> Cyfryzacja chemicznych i fizycznych metod badawczych (spektrofotometria, chromatografia, rentgenografia) w powiązaniu z rzeczywistymi zadaniami technologicznymi.',
+        p4f3: '<strong>Przenośnik metodyczny:</strong> Ewolucja od dorobku naukowego do zbiorowej monografii katedry i podręcznika o strukturze modułowej.',
+        supDecompLbl: 'Interaktywna 3-poziomowa dekompozycja kursów',
+        lvl1Btn: 'Poziom 1 · Patenty i artykuły katedry',
+        lvl2Btn: 'Poziom 2 · Fundamentalne klasyczne prawa',
+        lvl3Btn: 'Poziom 3 · Światowy kontekst scjentometryczny',
+        digEyebrow: 'Inżynieria agentowa 3. generacji',
+        digTitle: 'Przekrojowy silnik cyfrowy i Specification-Driven Development',
+        digLede: 'Wyeliminowanie zależności od zawodowych programistów dzięki koncepcji inżynierii agentowej 3. generacji (Andrej Karpathy): wykładowcy, doktoranci i studenci samodzielnie budują wyspecjalizowane systemy programowe.',
+        sdd1Short: 'Środowisko do rozwiązywania lokalnych, zwartych i operacyjnych zadań naukowo-edukacyjnych.',
+        sdd2Short: 'Uniwersalny stos SDD do tworzenia kodu programowego, interfejsów i infrastruktury w oparciu o jasne specyfikacje.',
+        sdd3Short: 'Narzędzia agentowej orkiestracji procesów dydaktycznych i badawczych z IDE Rails.',
+        sdd4Short: 'Bezpłatna dystrybucja materiałów wideo za pośrednictwem YouTube z automatycznym dubbingiem SI na ponad 20 języków.',
+        sddOutputLbl: 'Kluczowy rezultat ekosystemu',
+        partEyebrow: 'Europejska przestrzeń badawcza i mapa drogowa',
+        partTitle: 'Partnerstwo międzynarodowe, Erasmus+ i trzyetapowa mapa drogowa',
+        partLede: 'Integracja z europejską przestrzenią naukową poprzez projekty Erasmus+ (KA220-HED), program Horyzont Europa (Horizon Europe) oraz zgodność z celami Europejskiego Zielonego Ładu.',
+        euBadge: 'Programy ramowe i granty',
+        euTitle: 'Erasmus+ (KA220-HED), Horizon Europe i European Green Deal',
+        euDesc: 'Zgodność z europejskimi programami modernizacji szkolnictwa wyższego, neutralności klimatycznej oraz zrównoważonej gospodarki wodno-ściekowej.',
+        uniBadge: 'Współpraca akademicka',
+        uniTitle: 'Uczelnie Skandynawii, Szwajcarii i Polski',
+        uniDesc: 'Partnerstwo z wiodącymi instytucjami akademickimi Europy w celu wymiany studentów i wykładowców, wspólnych badań i transferu czystych technologii miejskich.',
+        roadmapLbl: 'Trzyetapowa mapa drogowa wdrożenia',
+        st1Code: 'Etap 01',
+        st1Title: 'Audyt i prototypowanie',
+        st1Short: 'Cyfryzacja artykułów i patentów katedry, stworzenie pierwszych kursów AI-based oraz pilotażowych cyfrowych bliźniaków.',
+        st2Code: 'Etap 02',
+        st2Title: 'Budowa sieci',
+        st2Short: 'Uruchomienie społeczności Total Science Clubs z nauczycielami przedmiotów przyrodniczych, konkursy RBE i monografie katedralne.',
+        st3Code: 'Etap 03',
+        st3Title: 'Skalowanie',
+        st3Short: 'Wspólne programy kształcenia licencjackiego/magisterskiego, podręczniki nowej generacji i partnerzy przemysłowi.',
+        resEyebrow: 'Zweryfikowane repozytorium ekosystemu',
+        resTitle: 'Zasoby i media',
+        resLede: 'Bezpośrednie odnośniki do repozytoriów, portali oraz materiałów wideo z rejestru Active4th. Wyświetlane są wyłącznie aktywne, zweryfikowane linki.',
+        filterAll: 'Wszystkie zasoby (5)',
+        filterRepo: 'GitHub i portale (3)',
+        filterVideo: 'Wideo YouTube (2)',
+        ftCoordBadge: 'Koordynator inicjatywy',
+        ftCoordName: 'Assoc. Prof. Serhii Kontsevoi',
+        ftCoordDesc: 'Bezpośrednia koordynacja akademicka i konsorcyjna projektów Active4th, WTiM, Virtual Productions, EcoSolver oraz SuperMAN.',
+        ctEmailLbl: 'Email',
+        ftPartnersBadge: 'Konsorcjum i standardy',
+        ftPartnersTitle: 'Programy partnerskie i sieci',
+        ftP1: '<strong>Erasmus+ (KA220-HED)</strong> — Partnerstwa współpracy w szkolnictwie wyższym',
+        ftP2: '<strong>Horizon Europe &amp; Green Deal</strong> — Zrównoważona ekologia miejska i uzdatnianie wody',
+        ftP3: '<strong>Sieć akademicka UE</strong> — Uczelnie partnerskie ze Skandynawii, Szwajcarii i Polski',
+        ftP4: '<strong>IONiC VIPEr (ACS) i CAPE-OPEN</strong> — Otwarte standardy chemii i inżynierii procesowej',
+        ftLegalBadge: 'Nota prawna Erasmus+',
+        ftLegalTitle: 'Zastrzeżenie prawne i autorstwo',
+        ftDisclaimer: 'Ekosystem Active4th / Active Force jest spójny z priorytetami Erasmus+ (KA220-HED), Horizon Europe oraz Europejskiego Zielonego Ładu. Poglądy i koncepcje edukacyjne przedstawione w tym portalu odzwierciedlają wyłącznie stanowisko autorów inicjatywy i niekoniecznie stanowią oficjalne stanowisko Unii Europejskiej lub Agencji Wykonawczej EACEA.',
+        ftSourcesNote: 'Treść oparta na ujednoliconym dokumencie głównym Active4th (UA/EN/PL/EO), specyfikacji projektowej oraz zweryfikowanym rejestrze odnośników.',
+        ftCopyright: '© 2026 Active4th / Active Force Initiative.',
+        ftVersion: 'Wydanie portalu 2026.12'
+      },
+      eo: {
+        skip: 'Salti al la ĉefa enhavo',
+        brandSub: 'Ekosistemo Active Force',
+        navAbout: 'Pri la iniciato',
+        navPillars: 'Inĝenieraj kolonoj',
+        navDigital: 'Cifereca platformo',
+        navMan: 'SuperMAN / RBE',
+        navResources: 'Rimedoj kaj aŭdvidaĵoj',
+        navPartners: 'Partnereco',
+        navContacts: 'Kontakto',
+        heroEyebrow: 'Internacia eduka kaj scienca ekosistemo',
+        heroHeadline: 'Active4th: Kunlaboro de Lernejo, Universitato kaj Industrio per Scienco kaj Agenta AI',
+        heroSubheadline: 'De restarigo de infana scivolemo en la sciencaj kluboj Total Science ĝis ellaborado de plej novaj inĝenieraj teknologioj ene de la projektoj WTiM, Virtual Productions, EcoSolver kaj SuperMAN.',
+        ctaPrimary: 'Esplori la inĝenierajn kolonojn',
+        ctaSecondary: 'Aliĝi al la konsorcio',
+        heroMapLabel: 'Interaktiva arkitekturo de la ekosistemo',
+        heroMapHint: 'Elektu nodon',
+        heroNodeJump: 'Detaloj',
+        svgCoreSub: 'HOMA KERNO',
+        svgWtimSub: 'Akvo kaj reagentoj',
+        svgVpSub: 'Virtualaj produktadoj',
+        svgEcoSub: 'Urba ekologio',
+        svgManSub: 'Universala RBE',
+        svgRingLabel: 'AGENTA INĜENIERADO DE LA 3-A GENERACIO KAJ SDD',
+        m1Label: 'Faka amplekso',
+        m1Title: 'Inĝenieraj kolonoj',
+        m1Desc: 'Plena kovro de kemia inĝenierado, aŭtomatigo, bioteknologio kaj varmoenergetiko.',
+        m2Label: 'Tutmonda aliro',
+        m2Title: 'Lingvoj de aŭtomata dublado',
+        m2Desc: 'Disvastigo de eduka enhavo per la platformo YouTube kun AI-tradukado.',
+        m3Label: 'Paradigmo de ellaborado',
+        m3Title: 'Generacio de agenta inĝenierado',
+        m3Desc: 'Programaro ellaborata rekte de fakaj spertuloj (instruistoj kaj studentoj).',
+        m4Label: 'Esplora kontinueco',
+        m4Title: 'Kontinua esplora trako',
+        m4Desc: 'Tra-nivela lernado de la Juna Akademio de Sciencoj (MAN / JAS) ĝis magistraj kaj doktoriĝaj studoj.',
+        aboutEyebrow: 'Homa faktoro en la centro kaj RBE-pedagogio',
+        aboutTitle: 'Superado de la krizo de STEM-edukado per la sciencaj kluboj Total Science',
+        aboutLede: 'Moderna supera kaj lerneja inĝeniera edukado suferas de krizo de perdita intereso de lernantoj, kaŭzita de rigida akademia burokratio, malmoderna teoria bazo kaj foresto de reala scienca serĉado. Active4th anstataŭigas reproduktan studadon per la pedagogio Research-Based Education (RBE / RBT).',
+        phil1Badge: 'Pedagogio RBE / RBT',
+        phil1Title: 'De reprodukta parkerigado al generado de novaj scioj',
+        phil1Desc: 'Enkonduko de la lern-esplora pedagogio en lernejoj kaj universitatoj ŝanĝas la reproduktan studadon de faktoj en aktivan procezon de generado de novaj kontrolitaj scioj.',
+        phil2Badge: 'Instruisto de nova tipo',
+        phil2Title: 'Instruistoj kiel internaciaj kunesploristoj',
+        phil2Desc: 'La lerneja instruisto de naturscienco elektas propran sciencan specialiĝon (bioteknologio, kemia inĝenierado, energetiko aŭ IT) kaj engaĝas siajn lernantojn en komunajn universitatajn projektojn.',
+        phil3Badge: 'Biciklo por la menso',
+        phil3Title: 'AI plifortigas homan intelekton, neniam anstataŭas ĝin',
+        phil3Desc: 'Sekvante la tezon de Steve Jobs pri la komputilo kiel «biciklo por la homa menso», AI-agentoj transprenas la rutinan adaptadon de tekstoj kaj modeligadon, lasante al la homo la kreivan sciencan serĉadon.',
+        nucCenterTag: 'Homcentra kerno',
+        nucCenterTitle: 'La scienca klubo «Total Science»',
+        nucCenterSub: 'Malfermita spaco sen formalaj baroj, kie decida faktoro estas infana scivolemo, strebo al malkovroj kaj kolektiva sinergio.',
+        rolePupilsLbl: 'Lernejanoj kaj MAN',
+        rolePupilsSub: 'Komenco per Total Science kaj MAN',
+        roleTeachersLbl: 'Instruisto de nova tipo',
+        roleTeachersSub: 'Moderatoro kaj kunesploristo',
+        roleStudentsLbl: 'Studentoj kaj doktorantoj',
+        roleStudentsSub: 'Bakalaŭro · Magistro · PhD',
+        roleLifelongLbl: 'Lifelong Learners',
+        roleLifelongSub: 'Plenkreskaj esploristoj de ajna aĝo',
+        orbitalLabel: 'Orbitaj ligoj:',
+        roleAiLabel: 'AI-plifortigo («Biciklo por la menso»)',
+        pillarsEyebrow: 'La kvar inĝenieraj kolonoj · Sinsekva arkitekturo',
+        pillarsTitle: 'Inĝenieraj kolonoj kunigantaj kemion, aŭtomatigon, ekologion kaj RBE',
+        pillarsLede: 'Ĉiu kolono ankras realajn industriajn defiojn en unueca cifereca kaj esplor-orientita studprogramo.',
+        p1Badge: 'Kolono 01 · WTiM',
+        p1Title: 'WTiM: Akvopretigo, reagentoj kaj materialoscienco',
+        p1Desc: 'Renovigo de kemi-teknologia edukado tra la universala prismo de akvopurigaj procezoj kaj sintezo de novaj materialoj.',
+        p1f1: '<strong>Dufaza strukturo de magistraj studoj:</strong> La unua jaro estas dediĉita al esploroj de materialoj kaj reagentoj ene de diversaj branĉoj de kemio, la dua jaro — specialiĝo en unu direkto (eble orientita al akvopretigo).',
+        p1f2: '<strong>Kemia inĝenierado de reagentoj:</strong> Sintezo kaj skalado de industriaj koaguliloj, flokuliloj, joninterŝanĝaj rezinoj kaj inversosmozaj / nanofiltraj membranoj.',
+        p1f3: '<strong>Ciferecigo kaj BPMN:</strong> Modeligado de kemi-teknologiaj procezoj en la medio DWSIM kaj modeligado de kemiaj esploroj ankaŭ surbaze de BPMN (Flowable) aŭ YAWL.',
+        p1f4: '<strong>Agenta adaptado «Professor-to-Program»:</strong> Programara transformo de sciencaj atingoj de instruistoj en lernmodulojn helpe de AI (Antigravity, Hermes kaj/aŭ Pi Agents) kaj integriĝo kun IONiC VIPEr (ACS).',
+        p2Badge: 'Kolono 02 · Virtual Productions (VP)',
+        p2Title: 'Virtual Productions: Interfaka sinergio de kemiistoj, fakuloj pri aŭtomata regado kaj IT',
+        p2Desc: 'Superado de la izoliteco inter fakuloj de kemia inĝenierado, industriaj procezregaj sistemoj (ICS) kaj kibersekureco per kreado de unueca cifereca eduka medio.',
+        p2f1: '<strong>Komuna unua jaro:</strong> Formado de interkruciĝaj kompetentoj ĉe studentoj de ĉiuj tri direktoj antaŭ profunda specialiĝo.',
+        p2f2: '<strong>Modeligado de procezoj:</strong> Uzo de la medio DWSIM kaj internaciaj malfermaj normoj CAPE-OPEN (Computer-Aided Process Engineering).',
+        p2f3: '<strong>Orkestrado de workflows:</strong> Apliko de la motoro BPMN (Flowable) por administri teknologiajn regularojn kun strikta fintech-grada disciplino.',
+        p2f4: '<strong>Alt-efikeca stako:</strong> Uzo de la lingvo Rust por ellaborado de fidindaj moduloj kaj studentaj SCADA-sablokestoj.',
+        p3Badge: 'Kolono 03 · EcoSolver',
+        p3Title: 'EcoSolver: 3-sektora urba ekologio kaj energiefikeco',
+        p3Desc: 'Transiro de «burokratia ekologio» al reala teknologia modernigo de urba infrastrukturo de kloaka purigado kaj rubforigo.',
+        p3Tag1: 'Kemia inĝenierado',
+        p3Tag2: 'Bioteknologio',
+        p3Tag3: 'Varmoenergetiko',
+        p3Tag4: 'EU-normoj de fumgasoj',
+        p3f1: '<strong>Sinergio de 3 sektoroj:</strong> Rekta kunlaboro de fakuloj de Kemia inĝenierado, Bioteknologio kaj Varmoenergetiko.',
+        p3f2: '<strong>Biokemia purigado kaj biogaso:</strong> Anaeroba fermentado de kloakaĵo en metantankoj kun generado de biogaso por hejtaj sistemoj.',
+        p3f3: '<strong>Energia utiligo de ŝlimo:</strong> Bruligado de eluzita ŝlimo por produkti altprem-vaporon kaj elektron.',
+        p3f4: '<strong>Moderna purigado de fumgasoj laŭ EU-normoj:</strong> Ellaborado de novaj kataliziloj de kemiaj inĝenieroj, kio ebligas konstrui kompleksojn kun kamentuboj de 2–3 m rekte ene de urbaj limoj (laŭ la sperto de Skandinavio kaj Svislando).',
+        p4Badge: 'Kolono 04 · SuperMAN / RBT',
+        p4Title: 'SuperMAN: Tra-nivela esplora lernado de MAN ĝis la magistra nivelo kaj PhD',
+        p4Desc: 'Universala etendo de la metodologio RBE (analogaĵo de WTiM) al ajna diplomiga katedro, kiu transformas lernejanon kaj studenton en konscian sciencan novigiston.',
+        p4Tag3: 'Spektrofotometrio',
+        p4Tag4: 'Kromatografio',
+        p4Tag5: 'Rentgenanalizo',
+        p4f1: '<strong>Transformo de roloj:</strong> La lernanto fariĝas subjekto de scienca serĉado anstataŭ rutina laboranto; la instruisto transiras en la rolon de strategia mentoro.',
+        p4f2: '<strong>La analiza kampo «DigChem4th»:</strong> Ciferecigo de kemiaj kaj fizikaj esplormetodoj (spektrofotometrio, kromatografio, rentgenanalizo) ligite al realaj teknologiaj taskoj.',
+        p4f3: '<strong>Metodika konveilo:</strong> Evoluo de sciencaj atingoj al kolektiva monografio de la katedro kaj lernolibro kun modula strukturo.',
+        supDecompLbl: 'Interaktiva 3-nivela dekomponado de kursoj',
+        lvl1Btn: 'Nivelo 1 · Patentoj kaj artikoloj de la katedro',
+        lvl2Btn: 'Nivelo 2 · Fundamentaj klasikaj leĝoj',
+        lvl3Btn: 'Nivelo 3 · Monda scientometria kunteksto',
+        digEyebrow: 'Agenta inĝenierado de la 3-a generacio',
+        digTitle: 'La tra-nivela cifereca motoro kaj Specification-Driven Development',
+        digLede: 'Forigo de dependeco de profesiaj programistoj danke al la koncepto de agenta inĝenierado de la 3-a generacio (Andrej Karpathy): instruistoj, doktorantoj kaj studentoj memstare konstruas specialigitajn programarajn sistemojn.',
+        sdd1Short: 'Medio por solvi lokajn, kompaktajn kaj operaciajn sciencajn kaj edukajn taskojn.',
+        sdd2Short: 'Universala stako SDD por krei programkodon, interfacojn kaj infrastrukturon surbaze de klaraj specifoj.',
+        sdd3Short: 'Iloj de agenta orkestrado de lernaj kaj esploraj procezoj kun IDE Rails.',
+        sdd4Short: 'Senpaga distribuo de videomaterialoj per YouTube kun aŭtomata AI-dublado en pli ol 20 lingvojn.',
+        sddOutputLbl: 'Ŝlosila rezulto de la ekosistemo',
+        partEyebrow: 'Eŭropa scienca spaco kaj vojmapo',
+        partTitle: 'Internacia partnereco, Erasmus+ kaj tri-etapa vojmapo',
+        partLede: 'Integriĝo en la eŭropan sciencan spacon tra projektoj Erasmus+ (KA220-HED), la programo Horizon Europe kaj konformeco kun la celoj de European Green Deal.',
+        euBadge: 'Kadraj programoj kaj grantoj',
+        euTitle: 'Erasmus+ (KA220-HED), Horizon Europe kaj European Green Deal',
+        euDesc: 'Kongrueco kun eŭropaj programoj de modernigo de supera edukado, klimata neŭtraleco kaj daŭripova akvopretigo.',
+        uniBadge: 'Akademia kunlaboro',
+        uniTitle: 'Universitatoj de Skandinavio, Svislando kaj Pollando',
+        uniDesc: 'Partnereco kun gvidaj akademiaj institucioj de Eŭropo por interŝanĝo de studentoj kaj instruistoj, komunaj esploroj kaj transdono de puraj urbaj teknologioj.',
+        roadmapLbl: 'Tri-etapa vojmapo de disvolvo',
+        st1Code: 'Etapo 01',
+        st1Title: 'Revizio kaj prototipado',
+        st1Short: 'Ciferecigo de artikoloj kaj patentoj de la katedro, kreo de la unuaj AI-based kursoj kaj pilotaj ciferecaj ĝemeloj.',
+        st2Code: 'Etapo 02',
+        st2Title: 'Formado de la reto',
+        st2Short: 'Lanĉo de komunumoj Total Science Clubs kun naturscienaj instruistoj, RBE-konkursoj kaj katedraj monografioj.',
+        st3Code: 'Etapo 03',
+        st3Title: 'Skalado',
+        st3Short: 'Komunaj edukaj programoj de bakalaŭro/magistro, lernolibroj de nova generacio kaj industriaj partneroj.',
+        resEyebrow: 'Konfirmita deponejo de la ekosistemo',
+        resTitle: 'Rimedoj kaj aŭdvidaĵoj',
+        resLede: 'Rektaj ligiloj al deponejoj, portaloj kaj videorigardoj el la registro Active4th. Nur aktivaj, konfirmitaj ligiloj estas montrataj.',
+        filterAll: 'Ĉiuj rimedoj (5)',
+        filterRepo: 'GitHub kaj portaloj (3)',
+        filterVideo: 'Videoj YouTube (2)',
+        ftCoordBadge: 'Kunordiganto de la iniciato',
+        ftCoordName: 'Assoc. Prof. Serhii Kontsevoi',
+        ftCoordDesc: 'Rekta akademia kaj konsorcia kunordigado de la projektoj Active4th, WTiM, Virtual Productions, EcoSolver kaj SuperMAN.',
+        ctEmailLbl: 'Retpoŝto',
+        ftPartnersBadge: 'Konsorcio kaj normoj',
+        ftPartnersTitle: 'Partneraj kadroj kaj retoj',
+        ftP1: '<strong>Erasmus+ (KA220-HED)</strong> — Kunlaboraj partnerecoj en supera edukado',
+        ftP2: '<strong>Horizon Europe &amp; Green Deal</strong> — Daŭripova urba ekologio kaj akvopretigo',
+        ftP3: '<strong>Akademia reto de EU</strong> — Partneraj universitatoj de Skandinavio, Svislando kaj Pollando',
+        ftP4: '<strong>IONiC VIPEr (ACS) kaj CAPE-OPEN</strong> — Malfermaj normoj de kemio kaj proceza inĝenierado',
+        ftLegalBadge: 'Jura avizo de Erasmus+',
+        ftLegalTitle: 'Malgarantio kaj aŭtoreco',
+        ftDisclaimer: 'La ekosistemo Active4th / Active Force estas harmoniigita kun la prioritatoj de Erasmus+ (KA220-HED), Horizon Europe kaj European Green Deal. La vidpunktoj kaj edukaj konceptoj prezentitaj en ĉi tiu portalo spegulas nur la pozicion de la aŭtoroj de la iniciato kaj ne nepre reprezentas la oficialan pozicion de la Eŭropa Unio aŭ de la Plenuma Agentejo EACEA.',
+        ftSourcesNote: 'Enhavo bazita sur la unuecigita ĉefa dokumento de Active4th (UA/EN/PL/EO), dezajna specifo kaj konfirmita ligilregistro.',
+        ftCopyright: '© 2026 Active4th / Active Force Initiative.',
+        ftVersion: 'Eldono de la portalo 2026.12'
       }
     };
 
@@ -2381,14 +2924,15 @@
     }
 
     function setLanguage(lang) {
-      if (lang !== 'en' && lang !== 'uk') return;
+      if (!I18N[lang]) return;
       currentLang = lang;
       document.documentElement.lang = lang;
 
-      var enBtn = document.getElementById('lang-en');
-      var ukBtn = document.getElementById('lang-uk');
-      if (enBtn) enBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
-      if (ukBtn) ukBtn.setAttribute('aria-pressed', lang === 'uk' ? 'true' : 'false');
+      var langs = ['uk', 'en', 'pl', 'eo'];
+      for (var i = 0; i < langs.length; i++) {
+        var btn = document.getElementById('lang-' + langs[i]);
+        if (btn) btn.setAttribute('aria-pressed', langs[i] === lang ? 'true' : 'false');
+      }
 
       var t = I18N[lang];
       setElText('skip-link', t.skip);
@@ -2592,9 +3136,9 @@
       var node = HERO_NODES[key];
       if (!node) return;
       currentHeroNode = key;
-      var isUk = currentLang === 'uk';
-      setElText('hero-node-tag', isUk ? node.tagUk : node.tagEn);
-      setElText('hero-node-desc', isUk ? node.descUk : node.descEn);
+      var l = currentLang;
+      setElText('hero-node-tag', node.tag[l] || node.tag.en);
+      setElText('hero-node-desc', node.desc[l] || node.desc.en);
       var jump = document.getElementById('hero-node-jump');
       if (jump) jump.setAttribute('href', node.href);
     }
@@ -2608,11 +3152,11 @@
         var btn = document.getElementById('role-btn-' + keys[i]);
         if (btn) btn.setAttribute('aria-pressed', keys[i] === roleKey ? 'true' : 'false');
       }
-      var isUk = currentLang === 'uk';
-      setElText('role-inspector-badge', isUk ? data.badgeUk : data.badgeEn);
-      setElText('role-inspector-title', isUk ? data.titleUk : data.titleEn);
-      setElText('role-inspector-desc', isUk ? data.descUk : data.descEn);
-      setElText('role-inspector-ai', isUk ? data.aiUk : data.aiEn);
+      var l = currentLang;
+      setElText('role-inspector-badge', data.badge[l] || data.badge.en);
+      setElText('role-inspector-title', data.title[l] || data.title.en);
+      setElText('role-inspector-desc', data.desc[l] || data.desc.en);
+      setElText('role-inspector-ai', data.ai[l] || data.ai.en);
     }
 
     function selectSuperLevel(level) {
@@ -2623,11 +3167,11 @@
         var btn = document.getElementById('lvl-btn-' + i);
         if (btn) btn.setAttribute('aria-selected', i === level ? 'true' : 'false');
       }
-      var isUk = currentLang === 'uk';
-      setElText('lvl-detail-badge', isUk ? data.badgeUk : data.badgeEn);
-      setElText('lvl-detail-title', isUk ? data.titleUk : data.titleEn);
-      setElText('lvl-detail-desc', isUk ? data.descUk : data.descEn);
-      var tags = isUk ? data.tagsUk : data.tagsEn;
+      var l = currentLang;
+      setElText('lvl-detail-badge', data.badge[l] || data.badge.en);
+      setElText('lvl-detail-title', data.title[l] || data.title.en);
+      setElText('lvl-detail-desc', data.desc[l] || data.desc.en);
+      var tags = data.tags[l] || data.tags.en;
       for (var j = 0; j < 3; j++) {
         setElText('lvl-tag-' + (j + 1), tags[j]);
       }
@@ -2641,11 +3185,11 @@
         var btn = document.getElementById('sdd-step-' + i);
         if (btn) btn.setAttribute('aria-pressed', i === step ? 'true' : 'false');
       }
-      var isUk = currentLang === 'uk';
-      setElText('sdd-detail-layer', isUk ? data.layerUk : data.layerEn);
-      setElText('sdd-detail-heading', isUk ? data.titleUk : data.titleEn);
-      setElText('sdd-detail-body', isUk ? data.descUk : data.descEn);
-      setElText('sdd-detail-output', isUk ? data.outUk : data.outEn);
+      var l = currentLang;
+      setElText('sdd-detail-layer', data.layer[l] || data.layer.en);
+      setElText('sdd-detail-heading', data.title[l] || data.title.en);
+      setElText('sdd-detail-body', data.desc[l] || data.desc.en);
+      setElText('sdd-detail-output', data.out[l] || data.out.en);
     }
 
     function selectRoadmapStage(stage) {
@@ -2656,10 +3200,10 @@
         var btn = document.getElementById('stage-btn-' + i);
         if (btn) btn.setAttribute('aria-selected', i === stage ? 'true' : 'false');
       }
-      var isUk = currentLang === 'uk';
-      setElText('roadmap-active-badge', isUk ? data.badgeUk : data.badgeEn);
-      setElText('roadmap-active-title', isUk ? data.titleUk : data.titleEn);
-      setElText('roadmap-active-desc', isUk ? data.descUk : data.descEn);
+      var l = currentLang;
+      setElText('roadmap-active-badge', data.badge[l] || data.badge.en);
+      setElText('roadmap-active-title', data.title[l] || data.title.en);
+      setElText('roadmap-active-desc', data.desc[l] || data.desc.en);
     }
 
     function filterResources(category) {
@@ -2684,7 +3228,7 @@
       var grid = document.getElementById('resources-grid');
       if (!grid) return;
 
-      var isUk = currentLang === 'uk';
+      var l = currentLang;
       var items = [];
       for (var i = 0; i < RESOURCE_REGISTRY.length; i++) {
         var r = RESOURCE_REGISTRY[i];
@@ -2699,9 +3243,9 @@
         var item = items[j];
         var chipClass = item.category === 'video' ? 'coral' : 'cyan';
         var iconName = item.category === 'video' ? 'play-circle' : 'folder-git-2';
-        var badge = isUk ? item.badgeUk : item.badgeEn;
-        var title = isUk ? item.titleUk : item.titleEn;
-        var desc = isUk ? item.descUk : item.descEn;
+        var badge = item.badge[l] || item.badge.en;
+        var title = item.title[l] || item.title.en;
+        var desc = item.desc[l] || item.desc.en;
         var fullUrl = getFullUrl(item.urlDisplay);
 
         html += '<article class="panel resource-card" style="justify-content: flex-start;">' +
